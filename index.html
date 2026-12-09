@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>مسابقه‌ی ماجراجویی‌های اعشار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eaf1f7;--grid:#cddbe8;--ink:#14213d;--muted:#4d5a73;--sheet:#fff;--line:#d5dfeb;
+  --ok:#12805c;--okbg:#e3f6ee;--warn:#8a4b00;--warnbg:#fff1cf;--info:#1f4fb3;--infobg:#e6eeff;--hl:#ffe66d;
+  --c:#1fa971;
+}
+html{font-size:18px;color-scheme:light;-webkit-text-size-adjust:100%}
+html.big{font-size:21px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;font-family:"Vazirmatn","Vazir",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.95}
+h1,h2,h3{font-family:"Lalezar","Vazirmatn",Tahoma,sans-serif;font-weight:400;line-height:1.5;margin:0}
+p{margin:.4em 0}
+mark{background:linear-gradient(transparent 56%,var(--hl) 56%);color:inherit;padding:0 .12em;font-weight:800}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#fff;padding:6px 12px;border-radius:8px;z-index:50}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.top-in{max-width:880px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.home{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:1.35rem;background:none;border:0;color:#fff;cursor:pointer;padding:2px 0}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip-btn{font:inherit;font-size:.8rem;border:1.5px solid #5d6b8c;background:transparent;color:#fff;border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
+.chip-btn[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.gem{background:var(--hl);color:var(--ink);border-radius:999px;padding:0 14px;font-size:.9rem;font-weight:800;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.bar{height:6px;background:#2d3b5e}.bar i{display:block;height:100%;width:0;background:var(--hl);transition:width .5s}
+
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 90px}
+.wrap:focus{outline:none}
+
+/* map */
+.hero{padding:10px 0 6px}
+.hero h1{font-size:2.3rem}
+.hero p{font-size:1.02rem;color:var(--muted);max-width:34em}
+.path{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.path li{position:relative;padding-inline-start:64px;margin:0 0 16px}
+.path li::before{content:"";position:absolute;inset-inline-start:23px;top:48px;bottom:-18px;border-inline-start:3px dashed #9db0c8}
+.path li:last-child::before{display:none}
+.node{position:absolute;inset-inline-start:0;top:6px;width:48px;height:48px;border-radius:50%;background:var(--c);color:#fff;
+  display:grid;place-items:center;font-family:"Lalezar",sans-serif;font-size:1.6rem;border:2px solid var(--ink)}
+.node.done{background:#fff;color:var(--c)}
+.mcard{width:100%;text-align:start;font:inherit;color:inherit;background:var(--sheet);border:2px solid var(--ink);border-radius:14px;
+  border-top:8px solid var(--c);padding:10px 16px 12px;cursor:pointer;display:block}
+.mcard:hover{background:#fffdf0}
+.mcard h3{font-size:1.35rem}
+.mcard .g{color:var(--muted);font-size:.95rem;line-height:1.7}
+.mcard .st{display:inline-block;margin-top:6px;font-size:.8rem;font-weight:800;color:var(--c)}
+.boss .node{background:var(--ink)}
+.card{background:var(--sheet);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;margin:14px 0}
+.finale h3{font-size:1.5rem}
+.teach{margin-top:26px;font-size:.92rem;color:var(--muted)}
+.teach summary{cursor:pointer;font-weight:800;color:var(--ink)}
+.reset{margin-top:20px;font:inherit;font-size:.8rem;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+/* mission */
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.mh h2{font-size:1.8rem;color:var(--c)}
+.goal{color:var(--muted);margin:0 0 8px}
+.dots{display:flex;gap:6px;margin:6px 0 14px}
+.dots i{flex:1;max-width:46px;height:8px;border-radius:4px;background:#c4d1e1;border:1.5px solid var(--ink)}
+.dots i.on{background:var(--c)}
+.step{background:var(--sheet);border:2px solid var(--ink);border-top:8px solid var(--c);border-radius:14px;margin:14px 0;scroll-margin-top:84px}
+.step-head{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;font:inherit;color:inherit;padding:8px 16px;cursor:pointer;text-align:start}
+.badge{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:"Lalezar",sans-serif;font-size:1.2rem}
+.st{flex:1;font-weight:800}
+.kind{flex:none;font-size:.75rem;font-weight:800;border-radius:999px;padding:0 10px;line-height:1.7}
+.k-worked{background:var(--infobg);color:var(--info)}
+.k-try{background:var(--warnbg);color:var(--warn)}
+.k-solo{background:var(--okbg);color:var(--ok)}
+.k-why{background:#efe6ff;color:#5b3aa5}
+.tick{flex:none;width:26px;text-align:center;font-weight:800;color:var(--ok)}
+.step.done .tick::before{content:"✓"}
+.step-body{padding:2px 18px 18px}
+.step.collapsed .step-body{display:none}
+.strategy{background:var(--infobg);border-radius:10px;padding:8px 14px;margin:8px 0}
+.ex{background:#f4f7fb;border:1.5px dashed #9db0c8;border-radius:10px;padding:8px 14px;margin:8px 0}
+.note{background:#f4f7fb;border-radius:10px;padding:6px 14px;margin:8px 0;font-size:.95rem}
+.expr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800;font-size:1.15em;letter-spacing:.02em}
+.wk{margin:6px 0 10px;padding-inline-start:1.4em}
+.wk li{margin:4px 0}
+
+/* questions */
+.q{margin:12px 0;padding:10px 0 4px;border-top:1.5px solid var(--line)}
+.q:first-child{border-top:0}
+.q-p{font-weight:600}
+.q-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
+.fld{display:flex;flex-direction:column;gap:2px;font-size:.85rem;color:var(--muted)}
+.fld .un{font-size:.8rem}
+.num{width:8rem;font:inherit;font-size:1.3rem;font-weight:800;text-align:center;padding:6px 10px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);direction:ltr}
+.num:focus{border-color:var(--info);outline:none;box-shadow:0 0 0 3px #bcd0ff}
+.num.bad{border-color:#d78a00;background:var(--warnbg)}
+.num.good{border-color:var(--ok);background:var(--okbg)}
+.num:disabled{opacity:1}
+.btn{font:inherit;font-weight:800;min-height:48px;padding:4px 20px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){background:var(--hl)}
+.btn.primary{background:var(--c);color:#fff}
+.btn.primary:hover:not(:disabled){background:var(--c);filter:brightness(.92)}
+.btn.small{min-height:40px;padding:0 14px;font-size:.88rem}
+.btn.ghost{border-color:#9db0c8;color:var(--muted);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin:6px 0;border-radius:10px;padding:0;font-size:.97rem}
+.fb:not(:empty){padding:6px 14px}
+.fb.ok{background:var(--okbg);color:#0b5a40}
+.fb.retry{background:var(--warnbg);color:var(--warn)}
+.fb.info{background:var(--infobg);color:var(--info)}
+.hints{display:grid;gap:6px}
+.hint{background:#f4f7fb;border-inline-start:5px solid var(--info);border-radius:8px;padding:4px 12px;font-size:.95rem}
+.hint.sol{border-color:var(--ok)}
+.q-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tans{font-size:.8rem;color:var(--muted);background:#fff7d6;border-radius:6px;padding:0 8px;display:inline-block}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{font:inherit;text-align:start;min-height:48px;padding:6px 16px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){background:var(--hl)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrongo{background:var(--warnbg);border-color:#d78a00;color:var(--warn);opacity:.9}
+.opt.picked{background:var(--infobg);border-color:var(--info)}
+.opt:disabled{cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;align-items:center;font-size:.9rem;color:var(--muted)}
+.chip{font:inherit;font-size:.88rem;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff}
+
+/* number line */
+.nlwrap{margin:8px 0}
+.nl{width:100%;height:auto;display:block;direction:ltr;background:#fff;border:1.5px solid var(--line);border-radius:10px}
+.frog{transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.frog.nt{transition:none}
+.jl{font-family:"Lalezar","Vazirmatn",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:7px}
+.cap{font-size:.95rem;color:var(--muted);min-height:1.9em;margin:2px 0}
+
+/* blocks */
+.scroll{overflow-x:auto}
+.pv{width:100%;border-collapse:separate;border-spacing:6px;min-width:300px}
+.pv th{font-size:.85rem;font-weight:600;color:var(--muted);vertical-align:bottom}
+.pv th small{display:block;font-size:.72rem;font-weight:400}
+.pv th.rl{text-align:start;color:var(--ink);font-weight:800;font-size:.85rem;line-height:1.5}
+.pv td{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px;text-align:center;vertical-align:middle;min-width:76px;height:84px}
+.pv .num{width:100%;max-width:5.5rem;font-size:1.15rem;padding:4px}
+.bk{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:flex-end}
+.cnt{font-family:"Lalezar",sans-serif;font-size:1.1rem;line-height:1.3;color:var(--ink)}
+svg.b{display:block}
+svg.b.flat{width:42px;height:42px}
+svg.b.rod{width:9px;height:42px}
+svg.b.cube{width:9px;height:9px}
+svg.b.gone{opacity:.42}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.bld{display:grid;gap:10px;margin:8px 0}
+.bld-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bld-row .lab{min-width:8.5em;font-weight:800}
+.ctr{display:inline-flex;align-items:center;gap:6px}
+.ctr button{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font:inherit;font-size:1.4rem;font-weight:800;cursor:pointer;line-height:1}
+.ctr button:hover{background:var(--hl)}
+.ctr output{min-width:2ch;text-align:center;font-family:"Lalezar",sans-serif;font-size:1.4rem}
+.bld-view{min-height:70px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.bld-val{font-family:"Lalezar",sans-serif;font-size:1.8rem}
+
+/* point machine */
+.digits{display:flex;direction:ltr;justify-content:center;align-items:center;gap:6px;margin:12px 0}
+.dg{width:46px;height:60px;border:2.5px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-family:"Lalezar",sans-serif;font-size:2rem;background:#fff}
+.dg.ghost{opacity:.35;border-style:dashed}
+.pt{width:20px;height:20px;border-radius:50%;background:var(--c);border:2px solid var(--ink);flex:none}
+.pt.end{opacity:.45}
+.ctrl{display:flex;direction:ltr;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+
+/* sharing */
+.vz{margin:10px 0;display:flex;justify-content:center}
+.share{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end}
+.fr{border:2px solid var(--c);border-radius:10px;padding:4px 6px;min-width:42px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px;background:#fff}
+.fr.left{border:2px dashed var(--muted)}
+.fr .who{font-size:.75rem;color:var(--muted);line-height:1.4}
+.bx{display:block;width:var(--b,14px);height:var(--b,14px);background:var(--c);border-radius:3px}
+.fr.left .bx{background:#d78a00}
+.pool{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:420px}
+.eq{font-weight:800;direction:ltr;text-align:center;margin:4px 0}
+
+/* door */
+.door{width:100%;max-width:440px;height:auto;display:block;margin:6px auto;background:#fff;border:1.5px solid var(--line);border-radius:10px;direction:ltr}
+.fade{transition:opacity .5s}
+
+@media (max-width:480px){
+  .dg{width:38px;height:52px;font-size:1.6rem}
+  .hero h1{font-size:1.9rem}
+  .num{width:6.5rem}
+  .step-body{padding:2px 12px 14px}
+  .pv td{min-width:64px}
+}
+html.calm *,html.calm *::before{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== contest additions ===== */
+[hidden]{display:none!important}
+.top .who{color:#fff;font-size:.82rem;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
+.mcard:disabled{cursor:default;background:#f4f7fb;opacity:.88}
+.mcard:disabled:hover{background:#f4f7fb}
+.mcard .st2{display:inline-block;margin-top:6px;font-size:.85rem;font-weight:800;color:var(--c)}
+.txt{width:100%;font:inherit;font-size:1.1rem;padding:8px 12px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.txt:focus{border-color:var(--info);outline:none;box-shadow:0 0 0 3px #bcd0ff}
+.reg label{display:block;font-weight:800;margin:10px 0 3px}
+.reg .fb{margin-top:10px}
+.rules ul{margin:6px 0 0;padding-inline-start:1.2em}
+.rules li{margin:5px 0}
+.pts{display:inline-block;background:var(--hl);color:var(--ink);border-radius:999px;padding:0 10px;font-weight:800;font-size:.85rem;margin-inline:4px;line-height:1.7}
+.score-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;text-align:center;font-size:.9rem}
+.stat b{display:block;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:1.7rem;line-height:1.5}
+.medal{display:flex;flex-direction:column;align-items:center;margin-bottom:6px}
+.mname{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:1.5rem}
+.restored{border-top:0!important}
+.restored .fb{margin:4px 0}
+.card h3{margin-bottom:4px}
+.tans{font-size:.8rem;color:var(--muted);background:#fff7d6;border-radius:6px;padding:0 8px;display:inline-block;margin-top:4px}
+
+.chip:disabled:not(.on){opacity:.45;cursor:default}
+.chip:disabled.on{cursor:default}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">رفتن به محتوا</a>
+<header class="top">
+  <div class="top-in">
+    <button class="home" id="home" type="button">ماجراجویی‌های اعشار</button>
+    <div class="tools">
+      <span class="who" id="who" hidden></span>
+      <span class="gem" id="pts" aria-live="polite" hidden><span aria-hidden="true">◆</span><span id="gems">۰</span><span>امتیاز</span></span>
+      <button class="chip-btn" id="resBtn" type="button" hidden>ذخیره‌ی نتیجه</button>
+      <button class="chip-btn" id="bigBtn" type="button" aria-pressed="false">نوشته‌ی بزرگ‌تر</button>
+      <button class="chip-btn" id="calmBtn" type="button" aria-pressed="false">حرکت کمتر</button>
+    </div>
+  </div>
+  <div class="bar" id="bar" role="progressbar" aria-label="پیشرفت ماجراها" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="barfill"></i></div>
+</header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<noscript><p style="padding:20px">برای استفاده از این صفحه، جاوااسکریپت مرورگر را روشن کن.</p></noscript>
+<script>
+(()=>{'use strict';
+/* ===== shared between index.html (students) and teacher.html ===== */
+const SALT='adad-ashar-1405-k7';
+const COLS=['نام','نام خانوادگی','کلاس','زمان ورود','زمان پایان مسابقه','زمان ثبت پاسخ','شناسه سؤال','ماجرا','شماره سؤال','نوع سؤال','متن سؤال','جواب درست','پاسخ نهایی','همه‌ی پاسخ‌ها','درست؟','درست در بار اول؟','تعداد تلاش','کارت کمک','دیدن حل','ثانیه تا اولین پاسخ','ثانیه فعال تا پایان','امتیاز پایه','امتیاز سرعت','امتیاز سؤال','کد بررسی'];
+/* columns written as text so Excel never turns "1/5" or "0.5" into a date or number */
+const TEXTCOLS=new Set([2,11,12,13]);
+const NCOL=COLS.length;
+
+const clean=s=>String(s==null?'':s).replace(/[\r\n\t]+/g,' ').replace(/\s+/g,' ').trim();
+const pad=(n,w=2)=>String(n).padStart(w,'0');
+function nowStr(d=new Date()){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;}
+function latinDigits(s){return String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));}
+/* names: letters, digits, space, ZWNJ, hyphen only (also blocks spreadsheet formulas such as =1+1) */
+function cleanName(s){
+  s=String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[^\p{L}\p{N}‌ \-]/gu,'');
+  return s.replace(/\s+/g,' ').replace(/^[\s\-]+/,'').trim().slice(0,40);
+}
+
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(36);}
+function chk(cells){return fnv(cells.slice(0,NCOL-1).map(x=>String(x)).join('␟')+SALT);}
+function recToCells(r){
+  const c=[r.first,r.last,r.cls,r.entered,r.finished||'',r.at,r.slot,r.mission,r.idx,r.kind,r.text,r.correct,r.answer,r.all,r.ok,r.first1,r.attempts,r.hints,r.sol,r.tFirst,r.tTotal,r.base,r.bonus,r.points];
+  c.push(chk(c));return c;
+}
+
+function csvField(v,isText){
+  let s=String(v==null?'':v);
+  if(isText)s='="'+s.replace(/"/g,'""')+'"';
+  if(isText||/[",\n\r;]/.test(s))s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function buildCSV(rows){ /* rows: array of cell arrays (data rows only) */
+  const out=['sep=,',COLS.map(c=>csvField(c,false)).join(',')];
+  for(const r of rows)out.push(r.map((v,i)=>csvField(v,TEXTCOLS.has(i))).join(','));
+  return '﻿'+out.join('\r\n')+'\r\n';
+}
+function parseCSV(text){
+  text=String(text).replace(/^﻿/,'');
+  let delim=null;const m=text.match(/^sep=(.)\r?\n/i);
+  if(m){delim=m[1];text=text.slice(m[0].length);}
+  if(!delim){const first=text.split(/\r?\n/,1)[0];const cnt=c=>first.split(c).length-1;delim=[',',';','\t'].sort((a,b)=>cnt(b)-cnt(a))[0];}
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"')q=true;
+    else if(c===delim){row.push(f);f='';}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';rows.push(row);row=[];}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row);}
+  return rows.filter(r=>r.some(x=>x!==''));
+}
+const unwrap=s=>{const m=/^="([\s\S]*)"$/.exec(s);return m?m[1].replace(/""/g,'"'):s;};
+
+/* ===== base helpers ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const fa=s=>String(s).replace(/\d/g,d=>FA[+d]);
+const plain=v=>String(+(+v).toFixed(6));
+const fmt=v=>fa(plain(v)).replace('.','/');
+const DEV=/[?&]dev=adad/.test(location.search)&&(location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)); /* answer-peek only works when opened from a local file */
+const root=document.documentElement;
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('calm');
+const smooth=()=>reduce()?'auto':'smooth';
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const close=(a,b)=>Math.abs(a-b)<1e-9;
+function parseNum(str){
+  let s=latinDigits(String(str).trim()).replace(/[\/٫,،]/g,'.').replace(/\s+/g,'');
+  if(!/^(\d+\.?\d*|\.\d+)$/.test(s))return NaN;
+  return parseFloat(s);
+}
+function el(tag,attrs,...kids){
+  const n=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(v==null||v===false)continue;
+    if(k==='class')n.className=v;
+    else if(k==='html')n.innerHTML=v;
+    else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else n.setAttribute(k,v===true?'':v);
+  }
+  kids.flat(9).forEach(c=>{if(c!=null&&c!==false)n.append(c.nodeType?c:document.createTextNode(c));});
+  return n;
+}
+function sv(tag,attrs,...kids){
+  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);
+  kids.flat(9).forEach(c=>{if(c!=null)n.append(c.nodeType?c:document.createTextNode(c));});
+  return n;
+}
+const ex=s=>`<span class="expr">${s}</span>`;
+const stripHtml=h=>{const d=document.createElement('div');d.innerHTML=h;return clean(d.textContent);};
+
+/* ===== seeded random numbers: every student gets different (but equally hard) numbers ===== */
+function hash32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function RNG(seed){
+  let a=seed>>>0;
+  const next=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};
+  const int=(lo,hi)=>lo+Math.floor(next()*(hi-lo+1));
+  const pickr=arr=>arr[int(0,arr.length-1)];
+  const shuf=arr=>{arr=arr.slice();for(let i=arr.length-1;i>0;i--){const j=int(0,i);[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;};
+  return {next,int,pick:pickr,shuf};
+}
+/* move the decimal point of a decimal string by k places (k>0 right, k<0 left) */
+function shiftDec(s,k){
+  let [i,f='']=String(s).split('.');
+  let digits=i+f,p=i.length+k;
+  while(p<0){digits='0'+digits;p++;}
+  if(p>digits.length)digits+='0'.repeat(p-digits.length);
+  let ip=digits.slice(0,p).replace(/^0+(?=\d)/,'')||'0',fp=digits.slice(p).replace(/0+$/,'');
+  return fp?ip+'.'+fp:ip;
+}
+
+const PRAISE=['آفرین!','درست است!','عالی بود!','دقیق حل کردی!','همین است!'];
+const RETRY=['هنوز نه؛ اشتباه کردن بخشی از یادگیری است. دوباره نگاه کن.','یک بار دیگر آرام حساب کن.','اشکال ندارد. کارت کمک را امتحان کن.'];
+
+/* ===== question tracking and scoring =====
+   points per question:  first try 10, second try 6, later 3
+                         each help card -1 (never below 1), opening the solution -> 1
+   speed bonus (first try, no help): up to +3, full if within the "par" time, none after 2x par */
+let P=null;            /* current student profile */
+let RUN=null;          /* current mission run */
+const OPEN=new Set();  /* questions currently being timed */
+let lastTick=performance.now();
+setInterval(()=>{
+  const n=performance.now(),d=n-lastTick;lastTick=n;
+  if(document.visibilityState==='visible')OPEN.forEach(t=>{t.active+=Math.min(d,1000);});
+},250);
+
+function beginQ(meta){
+  const idx=++RUN.qn,slot=`M${RUN.m.num}-${pad(idx)}`;
+  const saved=P.rec.find(r=>r.slot===slot)||null;
+  const t={slot,idx,mission:RUN.m.num,kind:meta.kind,text:clean(meta.text),correct:clean(meta.correct),par:meta.par||30,
+    attempts:[],hints:0,sol:0,active:0,first:null,saved};
+  if(!saved)OPEN.add(t);
+  return t;
+}
+function submitAttempt(t,answer){t.attempts.push(String(answer));if(t.first==null)t.first=t.active;}
+function finishQ(t,ok,opt={}){
+  OPEN.delete(t);
+  const n=t.attempts.length,scored=t.kind!=='حدس';
+  let base=0,bonus=0;
+  if(scored&&ok){
+    base=n<=1?10:n===2?6:3;
+    base=Math.max(1,base-t.hints);
+    if(t.sol)base=1;
+    if(n<=1&&!t.hints&&!t.sol){
+      const s=t.active/1000;
+      bonus=s<=t.par?3:s>=2*t.par?0:Math.round(3*(2*t.par-s)/t.par);
+    }
+  }
+  const rec={at:nowStr(),slot:t.slot,mission:t.mission,idx:t.idx,kind:t.kind,text:t.text,correct:t.correct,
+    answer:clean(t.attempts[t.attempts.length-1]||''),all:clean(t.attempts.join(' | ')),
+    ok:ok?1:0,first1:(ok&&n<=1)?1:0,attempts:n,hints:t.hints,sol:t.sol?1:0,
+    tFirst:Math.round((t.first==null?t.active:t.first)/1000),tTotal:Math.round(t.active/1000),base,bonus,points:base+bonus};
+  if(opt.extra)Object.assign(rec,opt.extra);
+  P.rec.push(rec);
+  if(typeof onRecord==='function')onRecord(rec);
+  return {base,bonus,pts:base+bonus};
+}
+const ptsMsg=r=>r.pts>0?` <span class="pts">+${fa(r.pts)} امتیاز${r.bonus?` (جایزه‌ی سرعت ${fa(r.bonus)})`:''}</span>`:'';
+function restored(t,cfg,arg){
+  const box=el('div',{class:'q restored'},el('div',{class:'fb ok'},'✓ این سؤال را قبلاً جواب داده‌ای.'));
+  setTimeout(()=>{if(cfg.onDone)cfg.onDone(arg);},40);
+  return box;
+}
+
+/* ---------- sequence / stepper ---------- */
+function seq(host,builders,done){
+  let i=0;
+  (function nx(){
+    if(i>=builders.length){if(done)done();return;}
+    const n=builders[i++](nx);host.append(n);
+    if(i>1)n.scrollIntoView({behavior:smooth(),block:'nearest'});
+  })();
+}
+function Stepper(host,steps,onDone){
+  const ol=el('ol',{class:'wk','aria-live':'polite'});
+  const btn=el('button',{class:'btn primary',type:'button'},'گام بعد');
+  let i=-1,fin=false;
+  function nx(){
+    i++;const s=steps[i];ol.append(el('li',{html:s.html}));
+    if(s.act)s.act();
+    if(i===steps.length-1)btn.textContent='فهمیدم، ادامه بده';
+  }
+  btn.addEventListener('click',()=>{
+    if(fin)return;
+    if(i<steps.length-1)nx();else{fin=true;btn.disabled=true;if(onDone)onDone();}
+  });
+  host.append(ol,el('div',{class:'q-row'},btn));
+  nx();
+}
+function chips(label,options,onPick){
+  const w=el('div',{class:'chips'},el('span',{},label));
+  options.forEach(t=>{
+    const b=el('button',{class:'chip',type:'button'},t);
+    b.addEventListener('click',()=>{[...w.querySelectorAll('.chip')].forEach(x=>x.classList.remove('on'));b.classList.add('on');if(onPick)onPick(t);});
+    w.append(b);
+  });
+  return w;
+}
+
+
+/* ---------- number line with frog ---------- */
+function NumberLine(){
+  const W=1000,H=250,pl=46,pr=46,y0=176;
+  const X=v=>pl+v/5*(W-pl-pr);
+  const svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,class:'nl',role:'img','aria-label':'محور عددی از ۰ تا ۵؛ هر واحد ده خانه‌ی کوچک دارد'});
+  const navy='#33415c';
+  svg.append(
+    sv('line',{x1:pl-26,y1:y0,x2:W-pl+26,y2:y0,stroke:navy,'stroke-width':4,'stroke-linecap':'round'}),
+    sv('polygon',{points:`${pl-36},${y0} ${pl-18},${y0-10} ${pl-18},${y0+10}`,fill:navy}),
+    sv('polygon',{points:`${W-pl+36},${y0} ${W-pl+18},${y0-10} ${W-pl+18},${y0+10}`,fill:navy})
+  );
+  for(let i=0;i<=50;i++){
+    const x=X(i/10),big=i%10===0,mid=i%5===0;
+    svg.append(sv('line',{x1:x,y1:y0,x2:x,y2:y0+(big?30:mid?21:12),stroke:navy,'stroke-width':big?3.5:1.8}));
+    if(big)svg.append(sv('text',{x,y:y0+68,'text-anchor':'middle','font-size':36,'font-weight':800,fill:'#14213d'},fa(i/10)));
+  }
+  const arcs=sv('g');
+  const frog=sv('g',{class:'frog nt'},
+    sv('ellipse',{cx:0,cy:y0-20,rx:26,ry:18,fill:'#46b27a',stroke:'#14213d','stroke-width':3}),
+    sv('circle',{cx:-12,cy:y0-40,r:10,fill:'#46b27a',stroke:'#14213d','stroke-width':3}),
+    sv('circle',{cx:12,cy:y0-40,r:10,fill:'#46b27a',stroke:'#14213d','stroke-width':3}),
+    sv('circle',{cx:-12,cy:y0-41,r:5,fill:'#fff'}),sv('circle',{cx:12,cy:y0-41,r:5,fill:'#fff'}),
+    sv('circle',{cx:-12,cy:y0-41,r:2.4,fill:'#14213d'}),sv('circle',{cx:12,cy:y0-41,r:2.4,fill:'#14213d'}),
+    sv('path',{d:`M-9,${y0-22} Q0,${y0-14} 9,${y0-22}`,fill:'none',stroke:'#14213d','stroke-width':2.5,'stroke-linecap':'round'})
+  );
+  svg.append(arcs,frog);
+  const cap=el('div',{class:'cap','aria-live':'polite'});
+  const move=v=>{frog.style.transform=`translate(${X(v)}px,0px)`;};
+  const api={
+    node:el('div',{class:'nlwrap'},svg,cap),
+    say:h=>{cap.innerHTML=h;},
+    place(v){frog.classList.add('nt');move(v);frog.getBoundingClientRect();frog.classList.remove('nt');},
+    hop(v){move(v);},
+    clear(){arcs.replaceChildren();},
+    jump(a,b,label,color='#e08a1e'){
+      const xa=X(a),xb=X(b),ys=y0-54,dx=Math.abs(xb-xa),h=Math.min(120,34+dx*0.2);
+      const path=sv('path',{d:`M${xa},${ys} Q${(xa+xb)/2},${ys-h*2} ${xb},${ys}`,fill:'none',stroke:color,'stroke-width':6,'stroke-linecap':'round'});
+      arcs.append(path,
+        sv('polygon',{points:`${xb-9},${ys-14} ${xb+9},${ys-14} ${xb},${ys+3}`,fill:color}),
+        sv('text',{x:(xa+xb)/2,y:ys-h-12,'text-anchor':'middle','font-size':36,class:'jl',fill:color},label));
+      try{
+        if(!reduce()){const len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len;path.getBoundingClientRect();path.style.transition='stroke-dashoffset .6s ease';path.style.strokeDashoffset=0;}
+      }catch(e){}
+      move(b);
+    }
+  };
+  api.place(0);
+  return api;
+}
+
+
+/* ---------- base-ten blocks ---------- */
+function blk(type,gone){
+  const dims={flat:[100,100],rod:[10,100],cube:[10,10]}[type];
+  const col={flat:'#4db6ac',rod:'#f5a623',cube:'#ef6f6c'}[type];
+  const s=sv('svg',{class:'b '+type+(gone?' gone':''),viewBox:`0 0 ${dims[0]} ${dims[1]}`,'aria-hidden':'true'});
+  const sw=type==='flat'?3:type==='rod'?.7:.9;
+  s.append(sv('rect',{x:0,y:0,width:dims[0],height:dims[1],fill:col,stroke:'#14213d','stroke-width':sw}));
+  if(type==='flat'){for(let i=1;i<10;i++)s.append(sv('line',{x1:i*10,y1:0,x2:i*10,y2:100,stroke:'#fff','stroke-width':1.6}),sv('line',{x1:0,y1:i*10,x2:100,y2:i*10,stroke:'#fff','stroke-width':1.6}));}
+  if(type==='rod'){for(let i=1;i<10;i++)s.append(sv('line',{x1:0,y1:i*10,x2:10,y2:i*10,stroke:'#fff','stroke-width':.8}));}
+  if(gone)s.append(sv('line',{x1:0,y1:0,x2:dims[0],y2:dims[1],stroke:'#c0392b','stroke-width':type==='flat'?7:type==='rod'?1.6:1.6}));
+  return s;
+}
+function PV(cols,rows){
+  const names=['یکان','دهم','صدم'],sub=['مربع بزرگ','میله','مکعب کوچک'],type=['flat','rod','cube'];
+  const t=el('table',{class:'pv'});
+  t.append(el('thead',{},el('tr',{},el('th'),...names.slice(0,cols).map((h,i)=>el('th',{html:`${h}<small>${sub[i]}</small>`})))));
+  const tb=el('tbody'),cells=[];
+  function fill(td,c,n,gone){
+    td.replaceChildren();
+    const bk=el('div',{class:'bk'});
+    for(let i=0;i<n;i++)bk.append(blk(type[c],gone));
+    td.append(bk,el('div',{class:'cnt'},fa(n)));
+  }
+  rows.forEach((r,ri)=>{
+    const tr=el('tr',{},el('th',{class:'rl',html:r.label}));cells[ri]=[];
+    for(let c=0;c<cols;c++){const td=el('td');cells[ri][c]=td;if(r.counts)fill(td,c,r.counts[c],r.gone);tr.append(td);}
+    tb.append(tr);
+  });
+  t.append(tb);
+  return {node:el('div',{class:'scroll'},t),cells,fill};
+}
+
+/* ===== help cards (hint -1 point each, solution after 3 tries, skip after the solution) ===== */
+function Helper(t,o){
+  const hintBox=el('div',{class:'hints'}),tools=el('div',{class:'q-tools'});
+  let hi=0,hb=null;
+  if(o.hints&&o.hints.length){
+    hb=el('button',{class:'btn ghost small',type:'button',onclick:()=>{
+      t.hints++;
+      hintBox.append(el('div',{class:'hint',html:`<b>کمک ${fa(hi+1)}:</b> ${o.hints[hi]}`}));
+      hi++;if(hi>=o.hints.length)hb.disabled=true;
+    }},'کارت کمک (−۱)');
+    tools.append(hb);
+  }
+  const skip=el('button',{class:'btn ghost small',type:'button',hidden:true,onclick:()=>o.onSkip()},'ادامه بده (بدون امتیاز)');
+  const sb=el('button',{class:'btn ghost small',type:'button',hidden:true,onclick:()=>{
+    t.sol=1;hintBox.append(el('div',{class:'hint sol',html:`<b>با هم ببینیم:</b> ${o.solution}`}));sb.disabled=true;skip.hidden=false;
+  }},'با هم ببینیم');
+  tools.append(sb,skip);
+  return {tools,hintBox,after(n){if(n>=3)sb.hidden=false;},lock(){[hb,sb,skip].forEach(b=>{if(b)b.disabled=true;});}};
+}
+const tans=txt=>DEV?el('div',{class:'tans'},txt):null;
+
+/* ===== numeric question (one or several fields) ===== */
+function Q(cfg){
+  const fields=cfg.fields||[{answer:cfg.answer,label:cfg.label,unit:cfg.unit}];
+  const t=beginQ({kind:'عددی',
+    text:cfg.text||stripHtml(cfg.prompt||'')+(fields.length>1?' ('+fields.map(f=>f.label).join('، ')+')':''),
+    correct:fields.map(f=>plain([].concat(f.answer)[0])).join(' ; '),par:cfg.par||(fields.length>1?55:30)});
+  if(t.saved)return restored(t,cfg);
+  const shown=fields.map(f=>fmt([].concat(f.answer)[0])).join(' ، ');
+  const box=el('div',{class:'q'});
+  if(cfg.prompt)box.append(el('div',{class:'q-p',html:cfg.prompt}));
+  const row=el('div',{class:'q-row'});
+  let done=false;
+  const inputs=fields.map(f=>{
+    const inp=el('input',{type:'text',inputmode:'decimal',autocomplete:'off',autocapitalize:'off',spellcheck:'false',dir:'ltr',class:'num','aria-label':f.label||'پاسخ',placeholder:'؟'});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}});
+    return inp;
+  });
+  if(cfg.mount)cfg.mount(inputs);
+  else fields.forEach((f,i)=>row.append(el('label',{class:'fld'},f.label?el('span',{},f.label):null,inputs[i],f.unit?el('span',{class:'un'},f.unit):null)));
+  const btn=el('button',{class:'btn primary',type:'button',onclick:check},'بررسی');
+  row.append(btn);
+  const fb=el('div',{class:'fb',role:'status','aria-live':'polite'});
+  const say=(k,h)=>{fb.className='fb '+k;fb.innerHTML=h;};
+  const H=Helper(t,{hints:cfg.hints,solution:cfg.solution||`جواب درست ${shown} است.`,onSkip(){
+    if(done)return;done=true;inputs.forEach(i=>{i.disabled=true;});btn.disabled=true;H.lock();
+    if(!t.attempts.length)t.attempts.push('');
+    finishQ(t,false);
+    say('info',`جواب درست ${shown} بود. این سؤال امتیازی نگرفت؛ ادامه می‌دهیم.`);
+    if(cfg.onDone)setTimeout(cfg.onDone,900);
+  }});
+  box.append(row,fb,H.tools,H.hintBox,tans('پاسخ: '+fields.map(f=>plain([].concat(f.answer)[0])).join(' ، ')));
+  function check(){
+    if(done)return;
+    const vals=inputs.map(i=>parseNum(i.value));
+    if(vals.some(Number.isNaN)){
+      inputs.forEach((i,k)=>i.classList.toggle('bad',Number.isNaN(vals[k])));
+      say('retry','همه‌ی جاها را با عدد پر کن؛ مثلاً ۰/۵');return;
+    }
+    submitAttempt(t,inputs.map(i=>i.value.trim()).join(' ; '));
+    const oks=vals.map((v,k)=>[].concat(fields[k].answer).some(a=>close(a,v)));
+    inputs.forEach((i,k)=>{i.classList.toggle('bad',!oks[k]);i.classList.toggle('good',oks[k]);});
+    if(oks.every(Boolean)){
+      done=true;inputs.forEach(i=>{i.disabled=true;});btn.disabled=true;H.lock();
+      const r=finishQ(t,true);
+      say('ok',`<b>${pick(PRAISE)}</b>${ptsMsg(r)} ${cfg.explain||''}`);
+      if(cfg.onDone)setTimeout(cfg.onDone,cfg.delay??650);
+      return;
+    }
+    const msg=cfg.wrong&&cfg.wrong(vals,oks);
+    say('retry',msg||RETRY[(t.attempts.length-1)%RETRY.length]);
+    H.after(t.attempts.length);
+    const bad=inputs.find((i,k)=>!oks[k]);if(bad)bad.focus();
+  }
+  return box;
+}
+
+/* ===== multiple choice ===== */
+function MC(cfg){
+  const correctOpt=cfg.options.find(o=>o.ok);
+  const t=cfg.free?null:beginQ({kind:'چندگزینه‌ای',text:stripHtml(cfg.prompt),correct:stripHtml(correctOpt.t),par:cfg.par||20});
+  if(t&&t.saved)return restored(t,cfg,correctOpt);
+  const box=el('div',{class:'q'});
+  box.append(el('div',{class:'q-p',html:cfg.prompt}));
+  const list=el('div',{class:'opts',role:'group'});
+  const fb=el('div',{class:'fb',role:'status','aria-live':'polite'});
+  const items=cfg.shuffle===false?cfg.options.slice():shuffle(cfg.options);
+  let done=false;
+  const btns=items.map(o=>{
+    const b=el('button',{class:'opt',type:'button',html:o.t});
+    b.addEventListener('click',()=>{
+      if(done||b.disabled)return;
+      if(cfg.free){
+        done=true;btns.forEach(x=>{x.disabled=true;});b.classList.add('picked');
+        fb.className='fb info';fb.innerHTML=o.fb||'';
+        if(cfg.onDone)setTimeout(()=>cfg.onDone(o),cfg.delay??500);return;
+      }
+      submitAttempt(t,stripHtml(o.t));
+      if(o.ok){
+        done=true;btns.forEach(x=>{x.disabled=true;});b.classList.add('right');
+        const r=finishQ(t,true);
+        fb.className='fb ok';fb.innerHTML=`<b>${pick(PRAISE)}</b>${ptsMsg(r)} ${o.fb||''}`;
+        if(cfg.onDone)setTimeout(()=>cfg.onDone(o),cfg.delay??650);
+      }else{
+        b.classList.add('wrongo');b.disabled=true;
+        fb.className='fb retry';fb.innerHTML=o.fb||'هنوز نه. گزینه‌ی دیگری را امتحان کن.';
+      }
+    });
+    return b;
+  });
+  btns.forEach(b=>list.append(b));
+  box.append(list,fb,tans('پاسخ درست: '+(cfg.free?'(انتخاب آزاد)':stripHtml(correctOpt.t))));
+  return box;
+}
+
+/* ===== decimal point machine question ===== */
+function PointOp(cfg){
+  const t=beginQ({kind:'ممیز',text:stripHtml(cfg.label)+` (شروع: ${cfg.start})`,correct:plain(cfg.expect),par:cfg.par||35});
+  if(t.saved)return restored(t,cfg);
+  const box=el('div',{class:'q po'});
+  box.append(el('div',{class:'q-p',html:cfg.label}));
+  const pn=PointNum(cfg.start);
+  let net=0,done=false;
+  const L=el('button',{class:'btn',type:'button'},'◀ ممیز یک خانه به چپ'),R=el('button',{class:'btn',type:'button'},'ممیز یک خانه به راست ▶');
+  const Z=el('button',{class:'btn ghost small',type:'button'},'از اول');
+  const go=el('button',{class:'btn primary',type:'button'},'ثبت');
+  const fb=el('div',{class:'fb',role:'status','aria-live':'polite'});
+  const sol=`ممیز ${fa(Math.abs(cfg.shift))} خانه به ${cfg.shift<0?'چپ':'راست'} می‌رود: ${fmt(cfg.start)} ← ${fmt(cfg.expect)}.`;
+  const H=Helper(t,{solution:sol,onSkip(){
+    if(done)return;done=true;[L,R,Z,go].forEach(b=>{b.disabled=true;});H.lock();
+    if(!t.attempts.length)t.attempts.push('');
+    finishQ(t,false);
+    fb.className='fb info';fb.textContent=`جواب درست ${fmt(cfg.expect)} بود. این سؤال امتیازی نگرفت؛ ادامه می‌دهیم.`;
+    if(cfg.onDone)setTimeout(cfg.onDone,900);
+  }});
+  L.addEventListener('click',()=>{if(done)return;pn.left(1);net--;});
+  R.addEventListener('click',()=>{if(done)return;pn.right(1);net++;});
+  Z.addEventListener('click',()=>{if(done)return;pn.set(cfg.start);net=0;fb.className='fb';fb.textContent='';});
+  go.addEventListener('click',()=>{
+    if(done)return;
+    if(net===0){fb.className='fb retry';fb.textContent='ممیز را حرکت بده، بعد «ثبت» را بزن.';return;}
+    submitAttempt(t,plain(pn.value()));
+    if(close(pn.value(),cfg.expect)){
+      done=true;[L,R,Z,go].forEach(b=>{b.disabled=true;});H.lock();
+      const r=finishQ(t,true);
+      fb.className='fb ok';
+      fb.innerHTML=`<b>${pick(PRAISE)}</b>${ptsMsg(r)} ممیز ${fa(Math.abs(cfg.shift))} خانه به ${cfg.shift<0?'چپ':'راست'} رفت. خروجی: <b>${fmt(cfg.expect)}</b>`;
+      if(cfg.onDone)setTimeout(cfg.onDone,800);
+      return;
+    }
+    let m;
+    if(Math.sign(net)!==Math.sign(cfg.shift))m='جهت را عوض کن. '+cfg.dir;
+    else m='جهت درست است، ولی تعداد خانه‌ها فرق دارد. '+cfg.count;
+    fb.className='fb retry';fb.textContent=m;
+    H.after(t.attempts.length);
+  });
+  box.append(pn.node,el('div',{class:'ctrl'},L,R),el('div',{class:'q-row'},go,Z),fb,H.tools,H.hintBox,tans('پاسخ: '+plain(cfg.expect)));
+  return box;
+}
+
+/* ===== build a number from rods and small cubes ===== */
+function Builder(cfg){
+  const tv=cfg.tt*10+cfg.c,target=tv/100,blocks=cfg.tt+cfg.c;
+  const t=beginQ({kind:'بلوک',text:`با میله و مکعب کوچک عدد ${plain(target)} را بساز`,correct:plain(target),par:60});
+  if(t.saved)return restored(t,cfg);
+  let r=0,c=0,done=false;
+  const view=el('div',{class:'bld-view'}),val=el('div',{class:'bld-val'}),fb=el('div',{class:'fb',role:'status','aria-live':'polite'});
+  const rodBox=el('div',{class:'bk'}),cubeBox=el('div',{class:'bk'});
+  view.append(rodBox,cubeBox);
+  function ctr(label,max,get,set){
+    const out=el('output',{},fa(0));
+    const minus=el('button',{type:'button','aria-label':'کم کن'},'−'),plus=el('button',{type:'button','aria-label':'زیاد کن'},'+');
+    minus.addEventListener('click',()=>{if(done)return;if(get()>0){set(get()-1);draw();}});
+    plus.addEventListener('click',()=>{if(done)return;if(get()<max){set(get()+1);draw();}});
+    return {row:el('div',{class:'bld-row'},el('span',{class:'lab',html:label}),el('span',{class:'ctr'},minus,out,plus)),out};
+  }
+  const Rc=ctr('میله (۰/۱)',12,()=>r,v=>{r=v;}),Cc=ctr('مکعب کوچک (۰/۰۱)',30,()=>c,v=>{c=v;});
+  function draw(){
+    rodBox.replaceChildren();cubeBox.replaceChildren();
+    for(let i=0;i<r;i++)rodBox.append(blk('rod'));
+    for(let i=0;i<c;i++)cubeBox.append(blk('cube'));
+    Rc.out.textContent=fa(r);Cc.out.textContent=fa(c);
+    val.textContent='ارزش: '+fmt((r*10+c)/100);
+  }
+  const btn=el('button',{class:'btn primary',type:'button'},'بررسی');
+  const H=Helper(t,{solution:`${fa(cfg.tt)} میله (${fmt(cfg.tt/10)}) و ${fa(cfg.c)} مکعب کوچک (${fmt(cfg.c/100)}) می‌شود ${fmt(target)}.`,onSkip(){
+    if(done)return;done=true;btn.disabled=true;H.lock();
+    if(!t.attempts.length)t.attempts.push('');
+    finishQ(t,false);
+    fb.className='fb info';fb.textContent=`یک جواب درست: ${fa(cfg.tt)} میله و ${fa(cfg.c)} مکعب کوچک. این سؤال امتیازی نگرفت؛ ادامه می‌دهیم.`;
+    if(cfg.onDone)setTimeout(cfg.onDone,900);
+  }});
+  btn.addEventListener('click',()=>{
+    if(done)return;
+    const v=r*10+c;
+    submitAttempt(t,`${r} میله + ${c} مکعب`);
+    if(v===tv){
+      done=true;btn.disabled=true;H.lock();
+      const res=finishQ(t,true),n=r+c;
+      fb.className='fb ok';
+      fb.innerHTML=`<b>${n===blocks?'عالی!':'درست است!'}</b>${ptsMsg(res)} `+(n===blocks?`با کمترین تعداد بلوک (${fa(blocks)} تا) ساختی.`:`ارزش بلوک‌ها ${fmt(target)} شد، ولی ${fa(n)} بلوک به کار بردی. دفعه‌ی بعد امتحان کن فقط با ${fa(blocks)} بلوک بسازی: هر ۱۰ مکعب کوچک را با ۱ میله عوض کن.`);
+      if(cfg.onDone)setTimeout(cfg.onDone,900);
+    }else{
+      fb.className='fb retry';
+      fb.innerHTML=v>tv?`ارزش بلوک‌ها بیشتر از ${fmt(target)} است. چند بلوک کم کن.`:`ارزش بلوک‌ها هنوز به ${fmt(target)} نرسیده. بلوک اضافه کن.`;
+      H.after(t.attempts.length);
+    }
+  });
+  const box=el('div',{class:'q'},el('div',{class:'q-p',html:`با میله‌ها و مکعب‌های کوچک عدد <mark>${fmt(target)}</mark> را بساز. هر بار که «+» یا «−» را می‌زنی، ارزش بلوک‌ها را ببین.`}),
+    el('div',{class:'bld'},Rc.row,Cc.row,view,val),el('div',{class:'q-row'},btn),fb,H.tools,H.hintBox,tans(`پاسخ: ${cfg.tt} میله + ${cfg.c} مکعب`));
+  draw();
+  return box;
+}
+
+/* ===== door scene for the last mission (sizes in cm) ===== */
+function Door(hCm,gapCm){
+  const k=1.3,fy=300,bh=hCm*k,dh=(hCm+gapCm)*k,bx=170,topY=fy-bh,doorTop=fy-dh;
+  const ink='#14213d',vio='#5b3aa5';
+  const svg=sv('svg',{viewBox:'0 0 420 330',class:'door',role:'img','aria-label':`فاصله‌ی سر تا بالای در ${gapCm} سانتی‌متر و قد ${fmt(hCm/100)} متر است`});
+  const T=(x,y,txt,extra={})=>sv('text',Object.assign({x,y,'font-size':20,'font-weight':800,fill:ink},extra),txt);
+  svg.append(
+    sv('line',{x1:20,y1:fy,x2:400,y2:fy,stroke:'#9db0c8','stroke-width':3}),
+    sv('rect',{x:250,y:doorTop,width:90,height:dh,fill:'#d8b27a',stroke:'#7a5a2a','stroke-width':3,rx:3}),
+    sv('circle',{cx:268,cy:fy-dh/2,r:5,fill:'#7a5a2a'}),
+    sv('circle',{cx:bx,cy:topY+15,r:15,fill:'#f2c9a0',stroke:vio,'stroke-width':3}),
+    sv('path',{d:`M${bx},${topY+30} V${topY+bh*0.58} M${bx},${topY+bh*0.58} L${bx-15},${fy} M${bx},${topY+bh*0.58} L${bx+15},${fy} M${bx},${topY+55} L${bx-26},${topY+100} M${bx},${topY+55} L${bx+26},${topY+100}`,stroke:vio,'stroke-width':6,'stroke-linecap':'round',fill:'none'}),
+    sv('path',{d:`M${bx},${topY-2} V${doorTop} M${bx-8},${topY-2} H${bx+8} M${bx-8},${doorTop} H${bx+8}`,stroke:'#e08a1e','stroke-width':3.5,fill:'none','stroke-dasharray':'6 4'}),
+    T(bx-14,(topY+doorTop)/2+6,`${fa(gapCm)} cm`,{'text-anchor':'end',fill:'#a15c00'}),
+    sv('path',{d:`M${bx-52},${topY} h-8 V${fy} h8`,stroke:vio,'stroke-width':3,fill:'none'}),
+    T(bx-66,(topY+fy)/2+6,`${fmt(hCm/100)} m`,{'text-anchor':'end',fill:vio})
+  );
+  const qm=T(362,(doorTop+fy)/2+14,'؟',{'font-size':40,fill:'#12805c'});
+  const ans=T(358,(doorTop+fy)/2+8,'',{fill:'#12805c','font-size':19});
+  const unk=sv('g',{class:'fade',opacity:0},sv('path',{d:`M346,${doorTop} h8 V${fy} h-8`,stroke:'#12805c','stroke-width':3,fill:'none'}),qm,ans);
+  svg.append(unk);
+  return {node:svg,showUnknown(){unk.setAttribute('opacity',1);},showAnswer(txt){qm.setAttribute('opacity',0);ans.textContent=txt;}};
+}
+
+/* ---------- decimal point machine ---------- */
+function PointNum(init){
+  let digits,p;
+  const load=s=>{const [i,f='']=String(s).split('.');digits=(i+f).split('');p=i.length;};
+  load(init);
+  const node=el('div',{class:'digits',role:'img'});
+  const pt=()=>el('span',{class:'pt'+(p===digits.length?' end':''),'aria-hidden':'true'});
+  const value=()=>Number((digits.slice(0,p).join('')||'0')+'.'+(digits.slice(p).join('')||'0'));
+  function draw(){
+    node.replaceChildren();
+    if(p===0)node.append(el('div',{class:'dg ghost'},fa(0)));
+    digits.forEach((d,i)=>{if(i===p)node.append(pt());node.append(el('div',{class:'dg'},fa(d)));});
+    if(p===digits.length)node.append(pt());
+    node.setAttribute('aria-label','عدد '+fmt(value()));
+  }
+  draw();
+  return {
+    node,value,
+    left(k){p-=k;while(p<0){digits.unshift('0');p++;}draw();},
+    right(k){p+=k;while(p>digits.length)digits.push('0');draw();},
+    set(s){load(s);draw();}
+  };
+}
+
+/* ---------- sharing picture ---------- */
+function ShareViz(n,q,r){
+  const total=n*q+r,b=total<=30?18:total<=60?13:10;
+  const w=el('div',{class:'share',style:`--b:${b}px`});
+  for(let i=0;i<n;i++){
+    const f=el('div',{class:'fr'},el('span',{class:'who'},fa(i+1)));
+    for(let j=0;j<q;j++)f.append(el('i',{class:'bx'}));
+    w.append(f);
+  }
+  if(r>0){
+    const f=el('div',{class:'fr left'},el('span',{class:'who'},'مانده'));
+    for(let j=0;j<r;j++)f.append(el('i',{class:'bx'}));
+    w.append(f);
+  }
+  return w;
+}
+function pool(n){
+  const p=el('div',{class:'pool',style:'--b:16px'});
+  for(let i=0;i<n;i++)p.append(el('i',{class:'bx'}));
+  return p;
+}
+
+
+/* ===== missions: every student gets different numbers (seeded by name), same difficulty =====
+   each step declares q = how many logged questions it contains (used to resume after a reload) */
+const MISSION_DEFS=[];
+const MC_OPT=(t,ok,fb)=>({t,ok,fb});
+
+/* ---------- 1: frog on the number line ---------- */
+function genM1(R){
+  let ia,ta,ib,tb;
+  do{ia=R.int(1,2);ib=R.int(1,2);ta=R.int(3,9);tb=R.int(11-ta,9);}while(ia+ib>3||(ia===2&&ta===4&&ib===1&&tb===7));
+  const A=ia*10+ta,B=ib*10+tb,S=A+B,a=A/10,b=B/10,s=S/10,fl=Math.floor(S/10);
+  const stop1=(A+ib*10)/10,nextInt=ia+ib+1,toNext=10-ta,rest=tb-toNext;
+  let X,ny,tx,d;
+  do{ny=R.int(2,3);X=R.int(3,4);tx=R.int(2,7);d=R.int(1,2);}while(X-ny<1||(X===3&&ny===2&&tx===7&&d===1));
+  const x10=X*10+tx,y10=ny*10-d,r10=x10-y10,x=x10/10,y=y10/10,r=r10/10,xm=(x10-ny*10)/10,rr=Math.round(r);
+  return [
+  {k:'worked',t:'ببین: مثال حل‌شده',q:0,build(h,done){
+    const nl=NumberLine();
+    h.append(el('p',{html:`قورباغه می‌خواهد ${ex('۱/۵ + ۲/۳')} را حل کند. هر خانه‌ی کوچک روی محور <mark>۰/۱</mark> است.`}),nl.node);
+    Stepper(h,[
+      {html:'شروع: قورباغه روی <mark>۱/۵</mark> می‌نشیند.',act:()=>{nl.place(1.5);nl.say('قورباغه روی ۱/۵ است.');}},
+      {html:'پرش بزرگ: <mark>۲ واحد کامل</mark> به جلو. می‌رسد به ۳/۵.',act:()=>{nl.jump(1.5,3.5,'+۲');nl.say('قورباغه روی ۳/۵ است.');}},
+      {html:'پرش کوچک: <mark>۳ خانه‌ی کوچک</mark> (هر خانه ۰/۱). می‌رسد به ۳/۸.',act:()=>{nl.jump(3.5,3.8,'+۰/۳','#1f4fb3');nl.say('قورباغه روی ۳/۸ است.');}},
+      {html:`جواب: ${ex('۱/۵ + ۲/۳ = ۳/۸')}`}
+    ],done);
+  }},
+  {k:'try',t:`با هم: ${ex(fmt(a)+' + '+fmt(b))}`,q:3,build(h,done){
+    const nl=NumberLine();nl.place(a);nl.say(`قورباغه روی ${fmt(a)} است.`);
+    h.append(el('p',{html:`حالا نوبت توست. قورباغه روی ${fmt(a)} نشسته و باید ${ex(fmt(a)+' + '+fmt(b))} را حل کند.`}),nl.node);
+    seq(h,[
+      n=>MC({prompt:'اول حدس بزن: جواب بین کدام دو عدد صحیح است؟',shuffle:false,options:[
+        MC_OPT(`بین ${fa(fl-1)} و ${fa(fl)}`,false,`بخش‌های صحیح: ${fa(ia)} + ${fa(ib)} = ${fa(ia+ib)}. دهم‌ها (${fa(ta)} + ${fa(tb)}) از ۱۰ بیشتر می‌شوند؛ پس یک واحد دیگر هم اضافه می‌شود.`),
+        MC_OPT(`بین ${fa(fl)} و ${fa(fl+1)}`,true,'حدس خوبی است! بعد از حل می‌بینیم درست بود یا نه.'),
+        MC_OPT(`بین ${fa(fl+1)} و ${fa(fl+2)}`,false,`بخش‌های صحیح ${fa(ia+ib)} است و از جمع دهم‌ها حداکثر یک واحد اضافه می‌شود؛ پس جواب از ${fa(fl+1)} کمتر است.`)
+      ],onDone:n}),
+      n=>Q({prompt:`پرش بزرگ: ${fa(ib)} واحد کامل به جلو. قورباغه به کدام عدد می‌رسد؟`,answer:stop1,
+        hints:[`${fmt(a)} را ${fa(ib)} واحد جلو ببر؛ فقط رقم یکان ${fa(ib)} تا زیاد می‌شود.`],solution:`${fmt(a)} + ${fa(ib)} = ${fmt(stop1)}`,
+        onDone:()=>{nl.jump(a,stop1,'+'+fa(ib));nl.say(`قورباغه روی ${fmt(stop1)} است.`);n();}}),
+      n=>Q({prompt:`پرش کوچک: ${fa(tb)} خانه‌ی کوچک (${fmt(tb/10)}) به جلو. به کدام عدد می‌رسد؟`,answer:s,
+        hints:[`از ${fmt(stop1)} تا ${fa(nextInt)} ${fa(toNext)} خانه است. بقیه‌ی خانه‌ها را بعد از آن بشمار.`],
+        solution:`${fmt(stop1)} ← ${fa(nextInt)} (${fa(toNext)} خانه) ← ${fmt(s)} (${fa(rest)} خانه). جواب ${fmt(s)} است.`,
+        explain:`${fmt(s)} بین ${fa(fl)} و ${fa(fl+1)} است؛ حدس تو را بررسی کردی.`,
+        onDone:()=>{nl.jump(stop1,s,'+'+fmt(tb/10),'#1f4fb3');nl.say(`قورباغه روی ${fmt(s)} است.`);n();}})
+    ],done);
+  }},
+  {k:'solo',t:`خودت: ${ex(fmt(x)+' − '+fmt(y))}`,q:2,build(h,done){
+    const nl=NumberLine();nl.place(x);nl.say(`قورباغه روی ${fmt(x)} است و باید به عقب بپرد.`);
+    h.append(el('p',{html:`این بار قورباغه باید ${ex(fmt(x)+' − '+fmt(y))} را حل کند. تفریق یعنی پرش به <mark>عقب</mark>.`}),nl.node);
+    const near=`${fmt(y)} خیلی نزدیک ${fa(ny)} است؛ پس جواب حدود ${fmt(x)} − ${fa(ny)} = ${fmt(xm)} می‌شود. به کدام عدد صحیح نزدیک‌تر است؟`;
+    seq(h,[
+      n=>MC({prompt:'حدس بزن: جواب به کدام عدد صحیح نزدیک‌تر است؟',shuffle:false,
+        options:[rr-1,rr,rr+1].map(v=>MC_OPT(fa(v),v===rr,v===rr?`درست حدس زدی: ${fmt(y)} تقریباً ${fa(ny)} است و ${fmt(x)} − ${fa(ny)} = ${fmt(xm)}.`:near)),onDone:n}),
+      n=>Q({prompt:`${ex(fmt(x)+' − '+fmt(y)+' =')} ؟`,answer:r,
+        hints:[`${fmt(y)} خیلی نزدیک ${fa(ny)} است.`,`اول ${fa(ny)} واحد به عقب بپر: ${fmt(x)} − ${fa(ny)} = ${fmt(xm)}. چون ${fa(d)} خانه‌ی کوچک زیادی برگشتی، ${fmt(d/10)} به جلو بیا.`],
+        solution:`${fmt(x)} − ${fa(ny)} = ${fmt(xm)} و بعد ${fmt(xm)} + ${fmt(d/10)} = ${fmt(r)}.`,
+        onDone:()=>{nl.jump(x,xm,'−'+fa(ny),'#c0457b');setTimeout(()=>{nl.jump(xm,r,'+'+fmt(d/10),'#1fa971');nl.say(`قورباغه روی ${fmt(r)} است.`);},900);n();}})
+    ],done);
+  }},
+  {k:'why',t:'چرا؟',q:1,build(h,done){
+    h.append(MC({prompt:`چرا «${fa(ny)} واحد به عقب و بعد ${fmt(d/10)} به جلو» همان «${fmt(y)} به عقب» است؟ به هم‌کلاسی‌ات هم توضیح بده.`,options:[
+      MC_OPT(`چون ${fmt(y)} یعنی ${fmt(d/10)} کمتر از ${fa(ny)}. با ${fa(ny)} تا برگشتن، ${fmt(d/10)} زیادی رفته‌ایم و باید جبران کنیم.`,true,`${fmt(y)} = ${fa(ny)} − ${fmt(d/10)}.`),
+      MC_OPT(`چون ${fmt(y)} از ${fa(ny)} بزرگ‌تر است.`,false,`${fmt(y)} از ${fa(ny)} کوچک‌تر است؛ روی محور قبل از ${fa(ny)} قرار دارد.`),
+      MC_OPT('چون جلو رفتن و عقب رفتن فرقی ندارد.',false,'فرق دارد! جلو رفتن عدد را زیاد و عقب رفتن آن را کم می‌کند.')
+    ],onDone:done}));
+  }}];
+}
+MISSION_DEFS.push({id:'m1',num:1,color:'#1fa971',title:'قورباغه‌ی ماهر',goal:'جمع و تفریق اعشار با پرش روی محور',
+  learn:'جمع یعنی پرش به جلو و تفریق یعنی پرش به عقب. گاهی «کمی بیشتر برگرد و بعد جبران کن» راحت‌تر است.',make:genM1});
+
+/* ---------- 2: block factory ---------- */
+function genM2(R){
+  let u1,u2,t1,t2;
+  do{u1=R.int(1,4);u2=R.int(1,4);t1=R.int(1,8);t2=R.int(1,9-t1);}while(u1===2&&t1===3&&u2===3&&t2===3);
+  const su=u1+u2,st=t1+t2,a=(u1*10+t1)/10,b=(u2*10+t2)/10,s=(su*10+st)/10;
+  let u,t,hh,ru,rt,rh;
+  do{u=R.int(2,4);t=R.int(3,7);hh=R.int(2,8);ru=R.int(1,u-1);rt=R.int(1,t-1);rh=R.int(1,hh-1);}while(u===2&&t===4&&hh===4&&ru===1&&rt===2&&rh===1);
+  const stock=(u*100+t*10+hh)/100,rem=(ru*100+rt*10+rh)/100,left=((u-ru)*100+(t-rt)*10+(hh-rh))/100;
+  let tt,c;do{tt=R.int(2,6);c=R.int(2,8);}while(tt===3&&c===5);
+  return [
+  {k:'worked',t:'ببین: بلوک‌ها و مثال حل‌شده',q:0,build(h,done){
+    const lg=el('div',{class:'legend'},
+      el('span',{},blk('flat'),el('span',{html:'مربع بزرگ = <mark>۱</mark>'})),
+      el('span',{},blk('rod'),el('span',{html:'میله = <mark>۰/۱</mark>'})),
+      el('span',{},blk('cube'),el('span',{html:'مکعب کوچک = <mark>۰/۰۱</mark>'})));
+    h.append(lg,el('p',{class:'note',html:'قانون عوض کردن: ۱۰ مکعب کوچک = ۱ میله ، ۱۰ میله = ۱ مربع بزرگ.'}));
+    const pv=PV(3,[{label:'جعبه‌ی الف',counts:[1,2,4]},{label:'جعبه‌ی ب',counts:[2,1,3]},{label:'جمع'}]);
+    h.append(el('p',{html:'دو جعبه‌ی بلوک را جمع می‌کنیم. <mark>هر ستون را جداگانه</mark> جمع کن.'}),pv.node);
+    Stepper(h,[
+      {html:`جعبه‌ی الف: ۱ مربع بزرگ، ۲ میله، ۴ مکعب = ${ex('۱/۲۴')}. جعبه‌ی ب = ${ex('۲/۱۳')}.`},
+      {html:'ستون یکان: ۱ + ۲ = <mark>۳</mark> مربع بزرگ.',act:()=>pv.fill(pv.cells[2][0],0,3)},
+      {html:'ستون دهم: ۲ + ۱ = <mark>۳</mark> میله.',act:()=>pv.fill(pv.cells[2][1],1,3)},
+      {html:'ستون صدم: ۴ + ۳ = <mark>۷</mark> مکعب.',act:()=>pv.fill(pv.cells[2][2],2,7)},
+      {html:`نتیجه: ${ex('۱/۲۴ + ۲/۱۳ = ۳/۳۷')}`}
+    ],done);
+  }},
+  {k:'try',t:'با هم: جمع دو جعبه',q:2,build(h,done){
+    const pv=PV(2,[{label:'جعبه‌ی الف',counts:[u1,t1]},{label:'جعبه‌ی ب',counts:[u2,t2]},{label:'جمع'}]);
+    h.append(pv.node);
+    seq(h,[
+      n=>Q({prompt:'هر ستون را جداگانه جمع کن و جواب را در ردیف «جمع» بنویس.',fields:[{answer:su,label:'جمع یکان'},{answer:st,label:'جمع دهم'}],
+        mount:inp=>inp.forEach((i,k)=>pv.cells[2][k].append(i)),
+        wrong:()=>'ستون‌ها را دوباره بشمار؛ هر ستون را جداگانه حساب کن.',
+        hints:[`ستون یکان: ${fa(u1)} مربع و ${fa(u2)} مربع روی هم چند مربع می‌شود؟`,`ستون دهم: ${fa(t1)} میله و ${fa(t2)} میله چند میله است؟`],onDone:n}),
+      n=>Q({prompt:`حالا عدد را بنویس: ${ex(fmt(a)+' + '+fmt(b)+' =')} ؟`,answer:s,
+        hints:[`${fa(su)} مربع بزرگ و ${fa(st)} میله یعنی ${fa(su)} یکان و ${fa(st)} دهم.`],solution:`${fa(su)} یکان و ${fa(st)} دهم = ${fmt(s)}.`,onDone:n})
+    ],done);
+  }},
+  {k:'solo',t:'خودت: برداشتن بلوک',q:2,build(h,done){
+    h.append(el('p',{html:`انباردار ${fa(u)} مربع بزرگ، ${fa(t)} میله و ${fa(hh)} مکعب کوچک دارد. بازرس ${fa(ru)} مربع بزرگ، ${fa(rt)} میله و ${fa(rh)} مکعب را برمی‌دارد. بلوک‌های <mark>خط‌خورده</mark> برداشته می‌شوند.`}));
+    const pv=PV(3,[{label:'در انبار',counts:[u,t,hh]},{label:'برداشته می‌شود',counts:[ru,rt,rh],gone:true},{label:'می‌ماند'}]);
+    h.append(pv.node);
+    seq(h,[
+      n=>Q({prompt:'هر ستون را جداگانه کم کن.',fields:[{answer:u-ru,label:'یکان'},{answer:t-rt,label:'دهم'},{answer:hh-rh,label:'صدم'}],
+        mount:inp=>inp.forEach((i,k)=>pv.cells[2][k].append(i)),
+        wrong:()=>'ستون‌ها را دوباره حساب کن: در هر ستون «در انبار» منهای «برداشته می‌شود».',
+        hints:[`ستون صدم: ${fa(hh)} مکعب منهای ${fa(rh)} مکعب.`],onDone:n}),
+      n=>Q({prompt:`عبارت را بنویس: ${ex(fmt(stock)+' − '+fmt(rem)+' =')} ؟`,answer:left,
+        hints:[`از ردیف «می‌ماند» بخوان: ${fa(u-ru)} یکان، ${fa(t-rt)} دهم، ${fa(hh-rh)} صدم.`],explain:`${fmt(stock)} − ${fmt(rem)} = ${fmt(left)}`,onDone:n})
+    ],done);
+  }},
+  {k:'solo',t:`چالش: ${ex(fmt((tt*10+c)/100))} را بساز`,q:1,build(h,done){h.append(Builder({tt,c,onDone:done}));}}];
+}
+MISSION_DEFS.push({id:'m2',num:2,color:'#f08a24',title:'کارخانه‌ی بلوک‌ساز',goal:'جمع و تفریق اعشار با بلوک‌های ارزش مکانی',
+  learn:'هر ستون ارزش مکانی را جداگانه جمع یا تفریق کن. ۱۰ تا از یک بلوک برابر ۱ بلوک بزرگ‌تر است.',make:genM2});
+
+/* ---------- 3: three number machines ---------- */
+function genM3(R){
+  const NAMES=['الف','ب','پ'];
+  const TXT={'-3':'۰/۰۰۱','-2':'۰/۰۱','-1':'۰/۱'};
+  const mkOp=k=>{
+    const n=Math.abs(k);
+    if(k>0)return {k,sym:'×',txt:fa('1'+'0'.repeat(n)),n};
+    if(k===-1&&R.next()<.5)return {k,sym:'÷',txt:'۱۰',n};
+    if(k===-2&&R.next()<.5)return {k,sym:'÷',txt:'۱۰۰',n};
+    return {k,sym:'×',txt:TXT[String(k)],n};
+  };
+  const trapIdx=R.int(0,2);
+  let ms,found=false;
+  for(let tries=0;tries<500;tries++){
+    ms=[0,1,2].map(i=>{
+      let start,disp;
+      if(i===trapIdx){const base=R.pick([10,20,30,40,50]),z=R.int(2,4);start=String(base);disp=fa(base)+'/'+fa('0'.repeat(z));}
+      else{start=R.pick(['2','3','4','5','10','20','30','0.1','0.2','0.5']);disp=fmt(start);}
+      const pos=R.int(1,4),neg=-R.int(1,3);
+      const ks=R.next()<.5?[neg,pos]:[pos,neg];
+      const ops=ks.map(mkOp);
+      const mid=shiftDec(start,ks[0]),out=shiftDec(mid,ks[1]);
+      return {name:NAMES[i],start,disp,ops,mid,out,val:Number(out),trap:i===trapIdx,
+        expr:`${disp} ${ops[0].sym} ${ops[0].txt} ${ops[1].sym} ${ops[1].txt}`};
+    });
+    const v=ms.map(m=>m.val).sort((p,q)=>q-p);
+    if(v[0]>=2*v[1]&&v[1]>v[2]&&v[0]<=100000&&v[2]>=0.001){found=true;break;}
+  }
+  if(!found)console.warn('m3 no valid machine set');
+  const win=ms.reduce((p,q)=>q.val>p.val?q:p);
+  const ctx={guess:null};
+  const phrase=op=>op.sym==='×'?`در ${ex(op.txt)} ضرب`:`بر ${ex(op.txt)} تقسیم`;
+  const dirTxt=op=>op.k<0?(op.sym==='÷'?`تقسیم بر ${op.txt} عدد را کوچک می‌کند؛ ممیز به چپ می‌رود.`:'ضرب در عددی کوچک‌تر از ۱ عدد را کوچک می‌کند؛ ممیز به چپ می‌رود.'):`ضرب در ${op.txt} عدد را بزرگ می‌کند؛ ممیز به راست می‌رود.`;
+  const cntTxt=op=>(op.sym==='×'&&op.k<0)?`${op.txt} ${fa(op.n)} رقم اعشار دارد؛ ممیز ${fa(op.n)} خانه حرکت می‌کند.`:`${op.txt} ${fa(op.n)} صفر دارد؛ ممیز ${fa(op.n)} خانه حرکت می‌کند.`;
+  const machineStep=(m,i)=>({k:i===0?'try':'solo',t:`ماشین ${m.name}`,q:2+(m.trap?1:0),build(h,done){
+    h.append(el('p',{html:`ماشین ${m.name}: ${ex(m.expr)}`}));
+    const items=[];
+    if(m.trap)items.push(n=>Q({prompt:`ماشین ${m.name} با ${ex(m.disp)} شروع می‌کند. این عدد همان چه عددی است؟`,answer:Number(m.start),par:20,
+      hints:['صفرهای آخرِ سمت راستِ اعشار ارزشی ندارند.'],solution:`${m.disp} همان ${fa(m.start)} است؛ صفرهای آخرِ اعشار ارزشی ندارند.`,onDone:n}));
+    items.push(n=>PointOp({label:`ماشین ${m.name}: عدد را ${phrase(m.ops[0])} کن.`,start:m.start,expect:Number(m.mid),shift:m.ops[0].k,dir:dirTxt(m.ops[0]),count:cntTxt(m.ops[0]),onDone:n}));
+    items.push(n=>PointOp({label:`حالا عدد را ${phrase(m.ops[1])} کن.`,start:m.mid,expect:Number(m.out),shift:m.ops[1].k,dir:dirTxt(m.ops[1]),count:cntTxt(m.ops[1]),onDone:n}));
+    seq(h,items,done);
+  }});
+  return [
+  {k:'try',t:'اول حدس بزن',q:1,build(h,done){
+    h.append(el('p',{html:'سه ماشین عددی داریم. هر ماشین چند عدد را ضرب و تقسیم می‌کند. <mark>کدام ماشین بزرگ‌ترین عدد را بیرون می‌دهد؟</mark> هنوز حساب نکن؛ فقط حدس بزن.'}));
+    const t=beginQ({kind:'حدس',text:'حدس: کدام ماشین بزرگ‌ترین عدد را بیرون می‌دهد؟',correct:'ماشین '+win.name,par:30});
+    if(t.saved){ctx.guess={name:t.saved.gname,ok:t.saved.ok===1};h.append(restored(t,{onDone:done}));return;}
+    let chosen=null;
+    h.append(MC({prompt:'حدس من:',shuffle:false,free:true,
+      options:ms.map(m=>({t:`ماشین ${m.name}: ${ex(m.expr)}`,fb:'ثبت شد. حالا بگو چقدر مطمئنی.',m})),
+      onDone:o=>{chosen=o.m;
+        let picked=false;
+        const cw=chips('چقدر مطمئنی؟',['کم','متوسط','زیاد'],conf=>{
+          if(picked)return;picked=true;
+          cw.querySelectorAll('.chip').forEach(x=>{x.disabled=true;});
+          submitAttempt(t,`ماشین ${chosen.name} (اطمینان: ${conf})`);
+          finishQ(t,chosen===win,{extra:{gname:chosen.name}});
+          ctx.guess={name:chosen.name,ok:chosen===win};
+          h.append(el('div',{class:'fb info',html:'حدس زدن ایرادی ندارد. مغز تو با حدس زدن آماده‌ی یادگیری می‌شود. بعد از حل کردن حدست را بررسی می‌کنیم.'}));
+          setTimeout(done,900);});
+        h.append(cw);}}));
+  }},
+  {k:'worked',t:'ببین: ممیزِ لغزنده',q:0,build(h,done){
+    h.append(el('p',{html:'ضرب در ۱۰، ۱۰۰، ۱۰۰۰: ممیز به <mark>راست</mark> می‌رود (به‌اندازه‌ی تعداد صفرها). ضرب در ۰/۱، ۰/۰۱، ۰/۰۰۱ یا تقسیم بر ۱۰: ممیز به <mark>چپ</mark> می‌رود.'}),
+      el('p',{html:`ماشین نمونه: ${ex('۳ × ۰/۱ × ۱۰۰')}`}));
+    const pn=PointNum('3');h.append(pn.node);
+    Stepper(h,[
+      {html:'شروع: عدد <mark>۳</mark> است.'},
+      {html:`ضرب در ۰/۱: ممیز <mark>۱ خانه به چپ</mark>. عدد می‌شود ${ex('۰/۳')}.`,act:()=>pn.left(1)},
+      {html:`ضرب در ۱۰۰ (دو صفر): ممیز <mark>۲ خانه به راست</mark>. عدد می‌شود ${ex('۳۰')}.`,act:()=>pn.right(2)}
+    ],done);
+  }},
+  machineStep(ms[0],0),machineStep(ms[1],1),machineStep(ms[2],2),
+  {k:'why',t:'برنده را اعلام کن',q:1,build(h,done){
+    h.append(el('p',{html:'خروجی‌ها: '+ms.map(m=>`ماشین ${m.name} = ${ex(fmt(m.out))}`).join(' ، ')}));
+    h.append(MC({prompt:'کدام ماشین بزرگ‌ترین عدد را بیرون داد؟',shuffle:false,
+      options:ms.map(m=>MC_OPT(`ماشین ${m.name}`,m===win,m===win?`ماشین ${m.name} با ${fmt(m.out)} برنده است.`:`ماشین ${m.name} عدد ${fmt(m.out)} را بیرون داد؛ ولی یکی از ماشین‌ها عدد بزرگ‌تری داد.`)),
+      onDone:()=>{
+        const g=ctx.guess;let msg;
+        if(!g)msg='دفعه‌ی بعد اول حدس بزن؛ حدس زدن به فهمیدن کمک می‌کند.';
+        else if(g.ok)msg=`حدس تو (ماشین ${g.name}) درست بود! این یعنی شهود عددی‌ات خوب کار می‌کند.`;
+        else msg=`حدس تو ماشین ${g.name} بود و درست نبود؛ اما حالا می‌دانی چرا. حدسِ نادرست هم به یادگیری کمک می‌کند.`;
+        h.append(el('div',{class:'fb info',html:msg}));setTimeout(done,900);}}));
+  }}];
+}
+MISSION_DEFS.push({id:'m3',num:3,color:'#4c5fd7',title:'مسابقه‌ی سه ماشین',goal:'ضرب و تقسیم اعشار با حرکت ممیز',
+  learn:'ضرب در ۱۰، ۱۰۰، ۱۰۰۰ ممیز را به راست و ضرب در ۰/۱، ۰/۰۱، ۰/۰۰۱ ممیز را به چپ می‌برد. صفرهای آخرِ اعشار ارزشی ندارند.',make:genM3});
+
+/* ---------- 4: mental math stations ---------- */
+function mulItem(ai,da,bi,db){
+  const dd=da+db,prod=ai*bi,a=ai/10**da,b=bi/10**db,ans=Number((prod/10**dd).toFixed(6));
+  return {e:`${fmt(a)} × ${fmt(b)}`,a:ans,h:[`${fa(ai)} × ${fa(bi)} = ؟ بدون ممیز.`,`جمعاً ${fa(dd)} رقم اعشار داریم؛ ${fa(prod)} را با ${fa(dd)} رقم اعشار بنویس.`],
+    s:`${fa(ai)} × ${fa(bi)} = ${fa(prod)} و ${fa(dd)} رقم اعشار داریم؛ پس ${fmt(ans)}.`};
+}
+function divItem(T,n,unit){
+  const q=T/n,nm=unit===10?'دهم':'صدم';
+  return {e:`${fmt(T/unit)} ÷ ${fa(n)}`,a:q/unit,h:[`${fmt(T/unit)} یعنی ${fa(T)} ${nm}. ${fa(T)} ${nm} ÷ ${fa(n)} = ؟ ${nm}.`],s:`${fa(T)} ${nm} ÷ ${fa(n)} = ${fa(q)} ${nm} = ${fmt(q/unit)}.`};
+}
+function station(title,card,example,items){
+  return {k:'try',t:title,q:items.length,build(h,done){
+    h.append(el('div',{class:'strategy',html:card}),el('div',{class:'ex',html:example}));
+    seq(h,items.map(it=>n=>Q({prompt:`${ex(it.e+' =')} ؟`,answer:it.a,hints:it.h,solution:it.s,par:20,onDone:n})),done);
+  }};
+}
+function detective(it){
+  return n=>{
+    const w=el('div');
+    w.append(MC({prompt:`<b>${it.who}</b> می‌گوید ${ex(it.e+' = '+it.wrong)}. این جواب چرا نمی‌تواند درست باشد؟`,options:[
+      MC_OPT(it.ok,true,it.okfb),MC_OPT(it.b1,false,it.b1fb),MC_OPT(it.b2,false,it.b2fb)],
+      onDone:()=>{w.append(Q({prompt:`جواب درست چند است؟ ${ex(it.e+' =')}`,answer:it.a,hints:[it.hint],par:25,onDone:n}));}}));
+    return w;
+  };
+}
+function genM4(R){
+  /* station 1: drop the point */
+  let n1,d1;do{n1=R.int(3,9);d1=R.int(2,9);}while(false);
+  let a2,b2;do{a2=R.int(2,9);b2=R.int(2,9);}while((a2===4&&b2===3)||(a2===3&&b2===4));
+  let n3,d3;do{n3=R.int(3,9);d3=R.int(2,9);}while(n3===6&&d3===2);
+  let a4,b4;do{a4=R.int(1,9);b4=R.int(2,9);}while(a4===2&&b4===2);
+  const s1=[mulItem(n1,0,d1,1),mulItem(a2,1,b2,1),mulItem(n3,0,d3,2),mulItem(10+a4,1,b4,1)];
+  /* station 2: quarters */
+  const k1=R.pick([6,8,10,12]),k2=R.pick([4,6,8]),w3=R.pick([1,3,4]),w4=R.pick([2,3,4]);
+  const s2=[
+    {e:`${fmt(0.25)} × ${fa(k1)}`,a:k1/4,h:[`۰/۲۵ یک‌چهارم است. ${fa(k1)} تا یک‌چهارم چند کامل است؟`],s:`${fa(k1)} × یک‌چهارم = ${fmt(k1/4)}.`},
+    {e:`${fmt(0.75)} × ${fa(k2)}`,a:3*k2/4,h:[`۰/۷۵ یعنی ۳ تا یک‌چهارم. ${fa(k2)} بار می‌شود ${fa(3*k2)} تا یک‌چهارم.`,`${fa(3*k2)} تا یک‌چهارم = چند کامل؟`],s:`${fa(3*k2)} تا یک‌چهارم = ${fmt(3*k2/4)}.`},
+    {e:`${fmt(w3+0.25)} × ۴`,a:4*w3+1,h:[`${fmt(w3+0.25)} = ${fa(w3)} + ۰/۲۵. هر بخش را در ۴ ضرب کن.`,`${fa(w3)} × ۴ = ${fa(4*w3)} و ۰/۲۵ × ۴ = ۱.`],s:`${fa(4*w3)} + ۱ = ${fa(4*w3+1)}.`},
+    {e:`${fmt(w4+0.75)} × ۴`,a:4*w4+3,h:[`${fmt(w4+0.75)} = ${fa(w4)} + ۰/۷۵. هر بخش را در ۴ ضرب کن.`,`${fa(w4)} × ۴ = ${fa(4*w4)} و ۰/۷۵ × ۴ = ۳ (سه کامل).`],s:`${fa(4*w4)} + ۳ = ${fa(4*w4+3)}.`}];
+  /* station 3: count tenths and hundredths */
+  let nA,qA;do{nA=R.int(2,4);qA=R.int(2,Math.floor(9/nA));}while(nA===2&&qA===4);
+  let nB,qB;do{nB=R.int(2,9);qB=R.int(2,9);}while(nB*qB<10||nB*qB>19||(nB*qB)%10===0||(nB===2&&qB===8));
+  let nC,qC;do{nC=R.pick([6,7,8,9]);qC=R.int(3,9);}while((nC===9&&qC===9)||(nC*qC)%10===0);
+  let nD,qD;do{nD=R.pick([6,7,8,9]);qD=R.int(3,9);}while(nD===nC||(nD===7&&qD===9)||(nD*qD)%10===0);
+  const s3=[divItem(nA*qA,nA,100),divItem(nB*qB,nB,10),divItem(nC*qC,nC,10),divItem(nD*qD,nD,10)];
+  /* station 4: mixed */
+  const mixA=R.pick([[2.5,4],[1.5,6],[3.5,2],[2.5,2],[4.5,2],[2.5,6]]);
+  const wA=Math.floor(mixA[0]),kA=mixA[1];
+  let nM,qM,TM;do{nM=R.int(2,5);qM=R.int(3,9);TM=nM*qM;}while(TM<10||TM>40||TM%10===0);
+  const bM=R.pick([2,4,8]),mixC=R.next()<.5?mulItem(5,1,bM,1):mulItem(bM,1,5,1);
+  const mix=[
+    {e:`${fmt(mixA[0])} × ${fa(kA)}`,a:mixA[0]*kA,h:[`${fmt(mixA[0])} = ${fa(wA)} + ۰/۵. هر بخش را در ${fa(kA)} ضرب کن.`],s:`${fa(wA*kA)} + ${fmt(kA/2)} = ${fmt(mixA[0]*kA)}.`},
+    divItem(TM,nM,100),mixC];
+  /* detective */
+  let ar,br;do{ar=R.int(2,9);br=R.int(2,9);}while(ar===4&&br===3);
+  let nm,dm;do{nm=R.int(3,9);dm=R.int(2,9);}while(nm===6&&dm===2);
+  let na,qa;do{na=R.pick([6,7,8,9]);qa=R.int(3,9);}while(na===9&&qa===9);
+  const Ta=na*qa,fla=Math.floor(Ta/10);
+  const det=[
+    {who:'رضا',e:`${fmt(ar/10)} × ${fmt(br/10)}`,wrong:fmt(ar*br/10),a:ar*br/100,
+      ok:`${fmt(ar/10)} کمتر از ۱ است؛ پس ${fmt(ar/10)} برابرِ ${fmt(br/10)} باید از ${fmt(br/10)} کوچک‌تر شود، ولی ${fmt(ar*br/10)} از ${fmt(br/10)} بزرگ‌تر است.`,okfb:'ضرب در عددی کمتر از ۱ عدد را کوچک می‌کند.',
+      b1:'چون ضرب همیشه عدد را کوچک می‌کند.',b1fb:'این‌طور نیست؛ ضرب در ۱۰ عدد را بزرگ می‌کند. مسئله‌ی ما ضرب در عددی کمتر از ۱ است.',
+      b2:`چون ${fmt(ar*br/10)} عددی زوج است.`,b2fb:'زوج یا فرد بودن ربطی به این مسئله ندارد.',hint:`${fa(ar)} × ${fa(br)} = ${fa(ar*br)} و جمعاً دو رقم اعشار داریم.`},
+    {who:'مینا',e:`${fa(nm)} × ${fmt(dm/100)}`,wrong:fmt(nm*dm/10),a:nm*dm/100,
+      ok:`${fa(nm)} × ۰/۱ فقط ${fmt(nm/10)} است و ${fmt(dm/100)} از ۰/۱ کوچک‌تر است؛ پس جواب باید کمتر از ${fmt(nm/10)} باشد.`,okfb:'برآورد کردن جلوی خطای ممیز را می‌گیرد.',
+      b1:`چون ${fmt(dm/100)} همان ${fa(dm)} است.`,b1fb:`${fmt(dm/100)} یعنی ${fa(dm)} صدم و خیلی از ${fa(dm)} کوچک‌تر است.`,
+      b2:'چون جواب باید از ۱۰ بیشتر باشد.',b2fb:`${fa(nm)} × ${fmt(dm/100)} خیلی کوچک است، نه بزرگ.`,hint:`${fa(nm)} × ${fa(dm)} = ${fa(nm*dm)} و ${fmt(dm/100)} دو رقم اعشار دارد.`},
+    {who:'علی',e:`${fmt(Ta/10)} ÷ ${fa(na)}`,wrong:fa(qa),a:qa/10,
+      ok:`${fmt(Ta/10)} حدود ${fa(fla)} است. ${fa(fla)} را بین ${fa(na)} نفر تقسیم کنی، به هر نفر کمتر از ۱ می‌رسد.`,okfb:'جواب باید کوچک‌تر از ۱ باشد.',
+      b1:'چون تقسیم همیشه جواب بزرگ می‌دهد.',b1fb:`تقسیم می‌تواند عدد را کوچک کند؛ مثلاً ${fa(fla)} ÷ ${fa(na)} کمتر از ۱ است.`,
+      b2:`چون ${fa(qa)} باید باقیمانده باشد.`,b2fb:'در این تقسیم بحث باقیمانده نیست.',hint:`${fa(Ta)} دهم ÷ ${fa(na)} = ؟ دهم.`}];
+  return [
+    station('ایستگاه ۱: ممیز را کنار بگذار','<b>راهبرد:</b> اعداد را بدون ممیز ضرب کن. بعد بشمار روی هم چند رقم اعشار داشتند و به همان اندازه رقم از راست جدا کن.',
+      `مثال: ${ex('۰/۵ × ۰/۴')} ← ۵ × ۴ = ۲۰ ← دو رقم اعشار ← ۰/۲۰ = <mark>۰/۲</mark>`,s1),
+    station('ایستگاه ۲: تکه‌تکه کن','<b>راهبرد:</b> ۰/۲۵ یعنی یک‌چهارم و ۰/۷۵ یعنی سه‌چهارم. چهار تا یک‌چهارم یک کامل می‌شود. عدد را به قسمت صحیح و قسمت اعشاری بشکن.',
+      `مثال: ${ex('۳/۲۵ × ۴')} = (۳ × ۴) + (۰/۲۵ × ۴) = ۱۲ + ۱ = <mark>۱۳</mark>`,s2),
+    station('ایستگاه ۳: دهم‌ها و صدم‌ها را بشمار','<b>راهبرد:</b> عدد را به واحد خودش بخوان، تقسیم کن و واحد را سر جایش بنویس.',
+      `مثال: ${ex('۰/۶ ÷ ۲')} ← ۶ دهم ÷ ۲ = ۳ دهم = <mark>۰/۳</mark>`,s3),
+    {k:'solo',t:'ایستگاه ۴: درهم‌برهم',q:3,build(h,done){
+      h.append(el('p',{html:'این‌بار راهبرد را خودت انتخاب کن. بعد از هر جواب، بگو چه راهبردی کمک کرد.'}));
+      seq(h,mix.map(it=>n=>{
+        const w=el('div');
+        w.append(Q({prompt:`${ex(it.e+' =')} ؟`,answer:it.a,hints:it.h,solution:it.s,par:25,
+          onDone:()=>{w.append(chips('کدام راهبرد کمک کرد؟',['ممیز را کنار بگذار','تکه‌تکه کن','دهم‌ها را بشمار','راه دیگر'],()=>{}));n();}}));
+        return w;}),done);
+    }},
+    {k:'why',t:'کارآگاه خطا',q:6,build(h,done){
+      h.append(el('p',{html:'سه نفر اشتباه کرده‌اند. بدون حل کامل، دلیل نادرستی جوابشان را پیدا کن.'}));
+      seq(h,det.map(detective),done);
+    }}];
+}
+MISSION_DEFS.push({id:'m4',num:4,color:'#d6458a',title:'ایستگاه‌های ذهن‌حساب',goal:'محاسبه‌ی ذهنی ضرب و تقسیم اعشار با سه راهبرد',
+  learn:'سه راهبرد: ممیز را کنار بگذار، عدد را تکه‌تکه کن، دهم‌ها و صدم‌ها را بشمار. همیشه جواب را با برآورد بسنج.',make:genM4});
+
+/* ---------- 5: ribbon sharing ---------- */
+function genM5(R){
+  let T,n,q,r;
+  do{T=R.int(30,95);n=R.int(5,9);q=Math.floor(T/n);r=T%n;}while(r===0||q<3||q>9||T%10===0||(T===74&&n===8));
+  const mk=(lo,hi,nlo,nhi,qlo,qhi,unit,bad)=>{
+    for(;;){
+      const TT=R.int(lo,hi),nn=R.int(nlo,nhi),qq=Math.floor(TT/nn),rr=TT%nn;
+      if(rr===0||qq<qlo||qq>qhi||TT%10===0||bad(TT,nn))continue;
+      return {T:TT,n:nn,q:qq,r:rr,unit,dv:Number((TT/unit).toFixed(6)),name:unit===100?'صدم':'هزارم'};
+    }
+  };
+  const items=[
+    mk(30,89,4,9,3,9,100,(a,b)=>a===64&&b===9),
+    mk(7,9,2,6,1,9,100,(a,b)=>a===9&&b===5),
+    mk(5,9,2,4,1,9,1000,(a,b)=>a===7&&b===5),
+    mk(20,60,4,8,3,9,1000,(a,b)=>a===43&&b===7)];
+  const D=items[3];
+  return [
+  {k:'worked',t:'ببین: ۲/۷ متر روبان بین ۴ نفر',q:0,build(h,done){
+    h.append(el('p',{class:'note',html:'<b>کلید:</b> خارج‌قسمت و باقیمانده را در همان واحدی بنویس که آخرین رقم عدد اعشاری دارد (دهم، صدم یا هزارم).'}));
+    const vz=el('div',{class:'vz'});h.append(vz);
+    Stepper(h,[
+      {html:`${ex('۲/۷')} متر یعنی <mark>۲۷ دهم</mark>. هر خانه ۰/۱ متر است.`,act:()=>vz.replaceChildren(pool(27))},
+      {html:'۲۷ خانه را بین ۴ نفر پخش می‌کنیم. ۴ × ۶ = ۲۴؛ پس هر نفر <mark>۶ دهم</mark> می‌گیرد.',act:()=>vz.replaceChildren(ShareViz(4,6,3))},
+      {html:'۲۴ خانه پخش شد و <mark>۳ دهم</mark> مانده است (جعبه‌ی خط‌چین).'},
+      {html:`خارج‌قسمت = ${ex('۰/۶')} ، باقیمانده = ${ex('۰/۳')}`},
+      {html:`آزمایش: ${ex('۴ × ۰/۶ + ۰/۳ = ۲/۷')} ✓`}
+    ],done);
+  }},
+  {k:'try',t:`با هم: ${ex(fmt(T/10)+' ÷ '+fa(n))}`,q:3,build(h,done){
+    const vz=el('div',{class:'vz'});
+    seq(h,[
+      n_=>Q({prompt:`${ex(fmt(T/10)+' ÷ '+fa(n))} را مرحله به مرحله حل کن (${fmt(T/10)} متر روبان بین ${fa(n)} نفر). اول بنویس چند دهم داریم، هر نفر چند دهم می‌گیرد و چند دهم می‌ماند.`,
+        fields:[{answer:T,label:`${fmt(T/10)} یعنی چند دهم؟`},{answer:q,label:'هر نفر چند دهم؟'},{answer:r,label:'چند دهم مانده؟'}],
+        hints:[`${fmt(T/10)} یعنی ${fa(T)} دهم.`,`${fa(n)} × ${fa(q)} = ${fa(n*q)}؛ پس هر نفر ${fa(q)} دهم می‌گیرد.`],
+        wrong:()=>'جواب‌ها را دوباره بررسی کن. جدول ضرب کمکت می‌کند.',
+        onDone:()=>{h.append(vz);vz.replaceChildren(ShareViz(n,q,r));n_();}}),
+      n_=>Q({prompt:'حالا خارج‌قسمت و باقیمانده را به متر بنویس.',fields:[{answer:q/10,label:'خارج‌قسمت'},{answer:r/10,label:'باقیمانده'}],
+        hints:[`${fa(q)} دهم یعنی ${fmt(q/10)} و ${fa(r)} دهم یعنی ${fmt(r/10)}.`],onDone:n_}),
+      n_=>Q({prompt:`آزمایش: ${ex(fa(n)+' × '+fmt(q/10)+' + '+fmt(r/10)+' =')} ؟ آیا به ${fmt(T/10)} رسیدی؟`,answer:T/10,
+        hints:[`${fa(n)} × ${fmt(q/10)} = ${fmt(n*q/10)}؛ بعد ${fmt(r/10)} را اضافه کن.`],explain:'آزمایش درست درآمد.',onDone:n_})
+    ],done);
+  }},
+  {k:'solo',t:'خودت: چهار تقسیم',q:4,build(h,done){
+    h.append(el('p',{html:'برای هر تقسیم اول بنویس چند صدم یا هزارم داری. بعد خارج‌قسمت و باقیمانده را پیدا کن.'}));
+    seq(h,items.map(d=>n_=>{
+      const w=el('div');
+      w.append(Q({prompt:`${ex(fmt(d.dv)+' ÷ '+fa(d.n))}`,
+        fields:[{answer:d.T,label:`${fmt(d.dv)} یعنی چند ${d.name}؟`},{answer:d.q/d.unit,label:'خارج‌قسمت'},{answer:d.r/d.unit,label:'باقیمانده'}],
+        hints:[`${fmt(d.dv)} یعنی ${fa(d.T)} ${d.name}.`,`${fa(d.T)} ${d.name} را بین ${fa(d.n)} نفر تقسیم کن. به جدول ضرب ${fa(d.n)} نگاه کن.`],
+        wrong:()=>'جواب‌ها را دوباره بررسی کن. اول واحد را پیدا کن، بعد تقسیم کن.',
+        onDone:()=>{
+          w.append(el('div',{class:'vz'},ShareViz(d.n,d.q,d.r)),el('div',{class:'eq',html:`${fa(d.n)} × ${fmt(d.q/d.unit)} + ${fmt(d.r/d.unit)} = ${fmt(d.dv)} ✓`}));
+          n_();}}));
+      return w;}),done);
+  }},
+  {k:'why',t:'چرا؟',q:1,build(h,done){
+    const wr=(D.n+1)/1000;
+    h.append(MC({prompt:`در ${ex(fmt(D.dv)+' ÷ '+fa(D.n))} چرا باقیمانده نمی‌تواند ${fmt(wr)} باشد؟`,options:[
+      MC_OPT(`اگر ${fa(D.n+1)} هزارم باقی بماند، هنوز می‌شود به هر کدام از ${fa(D.n)} نفر یک هزارم دیگر داد.`,true,`باقیمانده باید از تعداد نفرات کمتر باشد؛ اینجا کمتر از ${fa(D.n)} هزارم.`),
+      MC_OPT(`چون ${fa(D.n+1)} از ${fa(D.n)} کوچک‌تر است.`,false,`${fa(D.n+1)} از ${fa(D.n)} بزرگ‌تر است، و همین مشکل را می‌سازد.`),
+      MC_OPT('چون باقیمانده همیشه ۰/۰۰۱ است.',false,'باقیمانده عدد ثابتی نیست؛ فقط باید از تعداد نفرات کمتر باشد.')
+    ],onDone:done}));
+  }}];
+}
+MISSION_DEFS.push({id:'m5',num:5,color:'#0f9aa8',title:'تقسیم روبان',goal:'تقسیم اعشار؛ خارج‌قسمت و باقیمانده',
+  learn:'عدد اعشاری را به واحد آخرین رقمش بخوان، تقسیم کن و خارج‌قسمت و باقیمانده را در همان واحد بنویس. همیشه آزمایش کن.',make:genM5});
+
+/* ---------- 6: height detective ---------- */
+function genM6(R){
+  let h,g;
+  do{h=R.int(140,162);g=R.int(28,55);}while(h+g<185||h+g>212||(h===159&&g===43));
+  const door=h+g,name=R.pick(['حسین','علی','رضا','امیر','سارا','مینا','نگار','مهسا']);
+  let f;do{f=R.int(168,186);}while(f>door-6);
+  const r1=v=>Math.round(v*10)/10,ha=r1(h/100),ga=r1(g/100),est=Number((ha+ga).toFixed(1));
+  let dr=null;
+  return [
+  {k:'try',t:'بکش و بخوان',q:1,build(hh,done){
+    const d=Door(h,g);dr=d;
+    hh.append(el('p',{html:`${name} کنار در اتاق ایستاده است. با یک متر از بالای سرش تا بالای در را اندازه گرفت و دید این فاصله <mark>${fa(g)} سانتی‌متر</mark> است. قد ${name} <mark>${fmt(h/100)} متر</mark> است. ارتفاع در چقدر است؟`}),d.node);
+    hh.append(MC({prompt:'کدام بخش را نمی‌دانیم؟',options:[
+      MC_OPT('ارتفاع کل در',true,'همین است: علامت «؟» را روی ارتفاع در گذاشتیم.'),
+      MC_OPT(`قد ${name}`,false,`قد ${name} را می‌دانیم: ${fmt(h/100)} متر.`),
+      MC_OPT(`فاصله‌ی ${fa(g)} سانتی‌متری`,false,`این فاصله را ${name} اندازه گرفته است.`)
+    ],onDone:()=>{d.showUnknown();done();}}));
+  }},
+  {k:'try',t:'یکاها را یکی کن',q:1,build(hh,done){
+    hh.append(Q({prompt:`قد ${name} به متر است ولی فاصله به سانتی‌متر. یک متر ۱۰۰ سانتی‌متر است. ${fa(g)} سانتی‌متر چند متر است؟`,answer:g/100,unit:'متر',
+      hints:[`${fa(g)} را بر ۱۰۰ تقسیم کن: ممیز ۲ خانه به چپ می‌رود.`],solution:`${fa(g)} ÷ ۱۰۰ = ${fmt(g/100)} متر.`,onDone:done}));
+  }},
+  {k:'try',t:'عملیات را انتخاب کن',q:1,build(hh,done){
+    hh.append(MC({prompt:'در از قد او بلندتر است. برای پیدا کردن ارتفاع در چه کنیم؟',options:[
+      MC_OPT(`قد را با ${fmt(g/100)} جمع کنیم`,true,`در بلندتر است؛ پس به قد باید ${fmt(g/100)} اضافه کنیم.`),
+      MC_OPT(`${fmt(g/100)} را از قد کم کنیم`,false,'اگر کم کنیم، عددی کوچک‌تر از قد می‌شود؛ ولی در از او بلندتر است.')
+    ],onDone:done}));
+  }},
+  {k:'solo',t:'حساب کن',q:1,build(hh,done){
+    hh.append(Q({prompt:`${ex(fmt(h/100)+' + '+fmt(g/100)+' =')} ؟ (متر)`,answer:door/100,unit:'متر',
+      hints:['اول صدم‌ها را جمع کن، بعد دهم‌ها، بعد یکان‌ها.',`می‌توانی هر دو را به سانتی‌متر بنویسی: ${fa(h)} + ${fa(g)} = ${fa(door)} سانتی‌متر؛ بعد به متر برگردان.`],
+      solution:`${fmt(h/100)} + ${fmt(g/100)} = ${fmt(door/100)} متر.`,
+      onDone:()=>{if(dr)dr.showAnswer(fmt(door/100)+' m');done();}}));
+  }},
+  {k:'why',t:'باور کن',q:1,build(hh,done){
+    hh.append(MC({prompt:`آیا ${fmt(door/100)} متر برای ارتفاع یک در معمولی منطقی است؟ (برآورد: ${fmt(h/100)} ≈ ${fmt(ha)} و ${fmt(g/100)} ≈ ${fmt(ga)})`,options:[
+      MC_OPT(`بله؛ حدود ${fmt(est)} متر است.`,true,`${fmt(ha)} + ${fmt(ga)} = ${fmt(est)}؛ جواب ما به برآورد نزدیک است.`),
+      MC_OPT(`نه؛ باید ${fmt(est*10)} متر باشد.`,false,`${fmt(est*10)} متر مثل یک ساختمان بلند است، نه یک در!`),
+      MC_OPT(`نه؛ باید ${fmt(est/10)} متر باشد.`,false,`${fmt(est/10)} متر فقط ${fa(Math.round(est*10))} سانتی‌متر است؛ از قد ${name} هم کوتاه‌تر می‌شود.`)
+    ],onDone:done}));
+  }},
+  {k:'solo',t:'چالش: پدر',q:1,build(hh,done){
+    hh.append(Q({prompt:`پدر ${name} ${fmt(f/100)} متر قد دارد. از بالای سر او تا بالای در چند سانتی‌متر است؟`,answer:door-f,unit:'سانتی‌متر',
+      hints:[`اول با متر حساب کن: ${fmt(door/100)} − ${fmt(f/100)}.`,'جواب را به سانتی‌متر تبدیل کن: متر × ۱۰۰.'],
+      solution:`${fmt(door/100)} − ${fmt(f/100)} = ${fmt((door-f)/100)} متر = ${fa(door-f)} سانتی‌متر.`,onDone:done}));
+  }},
+  {k:'try',t:'ماجراجویی واقعی',q:0,build(hh,done){
+    hh.append(el('p',{html:'قد خودت و ارتفاع در کلاس را با متر اندازه بگیر. اختلاف را حساب کن و برای هم‌کلاسی‌ات توضیح بده چرا یکاها را یکی کردی.'}));
+    const b=el('button',{class:'btn primary',type:'button'},'اندازه گرفتم');
+    const l=el('button',{class:'btn ghost',type:'button'},'بعداً انجام می‌دهم');
+    const go=()=>{b.disabled=l.disabled=true;done();};
+    b.addEventListener('click',go);l.addEventListener('click',go);
+    hh.append(el('div',{class:'q-row'},b,l));
+  }}];
+}
+MISSION_DEFS.push({id:'m6',num:6,color:'#8a58d6',title:'کارآگاه قد',goal:'مسئله‌ی کلامی با یکاهای متر و سانتی‌متر',
+  learn:'اول یکاها را یکی کن، بعد عملیات را انتخاب کن و در آخر جواب را با برآورد بسنج.',make:genM6});
+
+/* ---------- 7: mixed review ---------- */
+function genBoss(R){
+  let ia,ta,ib,tb;do{ia=R.int(1,4);ib=R.int(1,3);ta=R.int(2,8);tb=R.int(11-ta,9);}while(false);
+  const A=ia*10+ta,B=ib*10+tb;
+  const m2=mulItem(R.int(2,9),2,R.int(3,9),0);
+  let nD,qD;do{nD=R.pick([6,7,8,9]);qD=R.int(3,9);}while((nD*qD)%10===0);
+  const d3=divItem(nD*qD,nD,10);
+  const X=R.int(4,7),tX=R.int(1,4),Y=R.int(1,3),tY=R.int(tX+1,9);
+  const xs=(X*10+tX)/10,ys=(Y*10+tY)/10;
+  const m5=mulItem(R.int(2,9),1,R.int(2,9),1);
+  const items=[
+    {e:`${fmt(A/10)} + ${fmt(B/10)}`,a:(A+B)/10,h:[`اول ${fa(ib)} واحد: ${fmt(A/10)} + ${fa(ib)} = ${fmt(A/10+ib)}؛ بعد ${fmt(tb/10)} را اضافه کن.`],s:`${fmt(A/10)} + ${fmt(B/10)} = ${fmt((A+B)/10)}.`},
+    m2,d3,
+    {e:`${fmt(xs)} − ${fmt(ys)}`,a:(X*10+tX-Y*10-tY)/10,h:[`${fmt(xs)} − ${fa(Y)} = ${fmt(xs-Y)}؛ بعد ${fmt(tY/10)} دیگر کم کن.`],s:`${fmt(xs)} − ${fa(Y)} = ${fmt(xs-Y)} و بعد ${fmt(tY/10)} کم می‌کنیم؛ جواب ${fmt((X*10+tX-Y*10-tY)/10)}.`},
+    m5];
+  return [{k:'solo',t:'پنج مسئله، راهبرد با خودت',q:5,build(h,done){
+    h.append(el('p',{html:'هر مسئله راهبرد متفاوتی می‌خواهد. اول فکر کن کدام راه مناسب است.'}));
+    seq(h,items.map(it=>n=>Q({prompt:`${ex(it.e+' =')} ؟`,answer:it.a,hints:it.h,solution:it.s,par:30,onDone:n})),done);
+  }}];
+}
+MISSION_DEFS.push({id:'boss',num:7,color:'#14213d',title:'مرور درهم‌برهم',goal:'پنج مسئله‌ی مخلوط برای تمرین یادآوری',
+  learn:'مرور با فاصله حافظه را قوی می‌کند. فردا یا پس‌فردا دوباره مسئله‌های سخت‌تر را امتحان کن.',make:genBoss});
+
+/* ===== app: name entry, map, mission runner, result file ===== */
+const SUBMIT_URL='';   /* optional: address of an online form/sheet that receives results automatically (see README) */
+const app=$('#app');
+const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+let PREFS={big:false,calm:false};
+try{Object.assign(PREFS,JSON.parse(LS.get('adad2:prefs')||'{}'));}catch(e){}
+
+const saveP=()=>{if(P)LS.set('adad2:p:'+P.key,JSON.stringify(P));};
+const totalPoints=()=>P?P.rec.reduce((s,r)=>s+r.points,0):0;
+const missionPoints=m=>P.rec.filter(r=>r.mission===m.num).reduce((s,r)=>s+r.points,0);
+function paintTop(){
+  $('#gems').textContent=fa(totalPoints());
+  const n=P?MISSION_DEFS.filter(m=>P.done[m.id]).length:0;
+  $('#bar').setAttribute('aria-valuenow',n);
+  $('#barfill').style.width=(n/MISSION_DEFS.length*100)+'%';
+  $('#who').hidden=!P;$('#resBtn').hidden=!P;$('#pts').hidden=!P;
+  if(P)$('#who').textContent=P.first+' '+P.last;
+}
+function onRecord(){saveP();paintTop();autoSend();}
+
+/* ---------- result file ---------- */
+function csvText(){
+  const rows=P.rec.slice().sort((a,b)=>a.mission-b.mission||a.idx-b.idx)
+    .map(r=>recToCells(Object.assign({},r,{first:P.first,last:P.last,cls:P.cls,entered:P.entered,finished:P.finished||''})));
+  return buildCSV(rows);
+}
+const fileName=()=>`natije_${P.first}_${P.last}.csv`.replace(/\s+/g,'_');
+function download(){
+  const blob=new Blob([csvText()],{type:'text/csv;charset=utf-8'});
+  const a=el('a',{href:URL.createObjectURL(blob),download:fileName()});
+  document.body.append(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
+}
+let sendT=null;
+function autoSend(){
+  if(!SUBMIT_URL||!P)return;
+  clearTimeout(sendT);
+  sendT=setTimeout(()=>{try{fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:csvText()}).catch(()=>{});}catch(e){}},1500);
+}
+
+/* ---------- small helpers ---------- */
+const mmss=s=>{s=Math.max(0,Math.round(s));return fa(pad(Math.floor(s/60))+':'+pad(s%60));};
+function stats(){
+  const sc=P.rec.filter(r=>r.kind!=='حدس');
+  const pts=P.rec.reduce((s,r)=>s+r.points,0),n=sc.length;
+  const ok=sc.filter(r=>r.ok).length,first=sc.filter(r=>r.first1).length;
+  const active=P.rec.reduce((s,r)=>s+r.tTotal,0);
+  const wall=((P.finishedMs||Date.now())-(P.enteredMs||Date.now()))/1000;
+  const baseSum=P.rec.reduce((s,r)=>s+r.base,0),pct=n?baseSum/(10*n)*100:0;
+  const tier=pct>=90?'gold':pct>=75?'silver':pct>=60?'bronze':'star';
+  return {pts,n,ok,first,active,wall,pct,tier};
+}
+const TIER={gold:'مدال طلایی',silver:'مدال نقره‌ای',bronze:'مدال برنزی',star:'ستاره‌ی تلاش'};
+function medalSvg(tier){
+  const C={gold:['#f7cf4a','#b8800a'],silver:['#dfe5ec','#7d8a9b'],bronze:['#e8a874','#9a5a26'],star:['#bcdcff','#3a73c4']}[tier];
+  const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?11:26;pts.push((60+r*Math.cos(a)).toFixed(1)+','+(64+r*Math.sin(a)).toFixed(1));}
+  return sv('svg',{viewBox:'0 0 120 140',width:110,height:128,role:'img','aria-label':TIER[tier]},
+    sv('polygon',{points:'34,2 62,2 70,56 48,64',fill:'#e0456b'}),sv('polygon',{points:'86,2 58,2 50,56 72,64',fill:'#3a56c9'}),
+    sv('circle',{cx:60,cy:84,r:44,fill:C[0],stroke:C[1],'stroke-width':5}),
+    sv('circle',{cx:60,cy:84,r:34,fill:'none',stroke:C[1],'stroke-width':2.5,'stroke-dasharray':'3 4'}),
+    sv('polygon',{points:pts.map(p=>{const [x,y]=p.split(',');return x+','+(+y+20);}).join(' '),fill:'#fff',stroke:C[1],'stroke-width':2.5,'stroke-linejoin':'round'}));
+}
+
+/* ---------- views ---------- */
+function showRegister(){
+  P=null;RUN=null;OPEN.clear();paintTop();
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  app.replaceChildren();
+  app.append(el('section',{class:'hero'},el('h1',{},'مسابقه‌ی ماجراجویی‌های اعشار'),
+    el('p',{},'شش ماجرا و یک مرور پایانی. نام خودت را بنویس و شروع کن. هر نفر عددهای مخصوص خودش را دارد.')));
+  let last=null;
+  try{const k=LS.get('adad2:last');if(k)last=JSON.parse(LS.get('adad2:p:'+k)||'null');}catch(e){}
+  if(last&&last.key){
+    const n=last.rec.filter(r=>r.kind!=='حدس').length;
+    app.append(el('section',{class:'card'},el('h3',{},`ادامه‌ی مسابقه‌ی ${last.first} ${last.last}`),
+      el('p',{class:'goal'},n?`${fa(n)} سؤال تا الان جواب داده شده است.`:'هنوز سؤالی جواب داده نشده است.'),
+      el('div',{class:'q-row'},el('button',{class:'btn primary',type:'button',onclick:()=>login(last.first,last.last,last.cls)},'ادامه بده'))));
+  }
+  const err=el('div',{class:'fb retry',role:'alert',hidden:true});
+  const fi=el('input',{class:'txt',type:'text',autocomplete:'off',maxlength:40,required:true,id:'f1'});
+  const li=el('input',{class:'txt',type:'text',autocomplete:'off',maxlength:40,required:true,id:'f2'});
+  const ci=el('input',{class:'txt',type:'text',autocomplete:'off',maxlength:20,id:'f3',placeholder:'مثلاً ۶-۲'});
+  const form=el('form',{class:'card reg',novalidate:true,onsubmit:e=>{
+    e.preventDefault();
+    const first=cleanName(fi.value),lastN=cleanName(li.value),cls=cleanName(ci.value);
+    if(first.length<2||lastN.length<2){err.hidden=false;err.textContent='نام و نام خانوادگی را کامل بنویس.';return;}
+    login(first,lastN,cls);
+  }},
+    el('h3',{},last?'دانش‌آموز دیگر؟ از اینجا شروع کن':'شروع مسابقه'),
+    el('label',{for:'f1'},'نام'),fi,el('label',{for:'f2'},'نام خانوادگی'),li,
+    el('label',{for:'f3'},'کلاس (اختیاری)'),ci,err,
+    el('div',{class:'q-row'},el('button',{class:'btn primary',type:'submit'},'شروع مسابقه')));
+  app.append(form);
+  app.append(el('section',{class:'card rules'},el('h3',{},'امتیاز چطور حساب می‌شود؟'),
+    el('ul',{},
+      el('li',{html:'جواب درست در <b>بار اول</b>: ۱۰ امتیاز. بار دوم ۶ امتیاز و بعد از آن ۳ امتیاز.'}),
+      el('li',{html:'هر <b>کارت کمک</b> یک امتیاز کم می‌کند. کارت کمک همیشه آزاد است.'}),
+      el('li',{html:'جواب درست و <b>سریع</b> تا ۳ امتیاز جایزه‌ی سرعت دارد.'}),
+      el('li',{html:'زمان فقط وقتی شمرده می‌شود که این صفحه باز است. مثال‌های حل‌شده وقت‌سنج ندارند؛ با خیال راحت بخوان.'}),
+      el('li',{html:'در پایان، فایل نتیجه‌ات را برای معلم بفرست. فایل را دست‌کاری نکن؛ هر ردیف کد بررسی دارد.'}))));
+  go();
+}
+function login(first,last,cls){
+  const key=(first+'|'+last+'|'+cls).toLowerCase();
+  let saved=null;try{saved=JSON.parse(LS.get('adad2:p:'+key)||'null');}catch(e){}
+  if(saved&&saved.key===key)P=saved;
+  else P={key,first,last,cls,entered:nowStr(),enteredMs:Date.now(),finished:null,finishedMs:null,rec:[],done:{}};
+  LS.set('adad2:last',key);saveP();paintTop();showMap();
+}
+function go(){window.scrollTo({top:0,behavior:'auto'});}
+
+function showMap(){
+  if(!P){showRegister();return;}
+  RUN=null;OPEN.clear();paintTop();
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  app.replaceChildren();
+  const allDone=MISSION_DEFS.every(m=>P.done[m.id]);
+  app.append(el('section',{class:'hero'},el('h1',{},`سلام ${P.first}!`),
+    el('p',{},allDone?'همه‌ی ماجراها تمام شد. نتیجه‌ات را ببین و فایلش را برای معلم بفرست.':'هر ماجرا را که دوست داری شروع کن. می‌توانی هر وقت خواستی نتیجه‌ات را ذخیره کنی.')));
+  const ul=el('ol',{class:'path'});
+  MISSION_DEFS.forEach(m=>{
+    const done=!!P.done[m.id],started=P.rec.some(r=>r.mission===m.num);
+    const label=m.id==='boss'?m.title:`ماجرای ${fa(m.num)}: ${m.title}`;
+    const card=el('button',{class:'mcard',type:'button',style:`--c:${m.color}`,disabled:done,onclick:()=>runMission(m)},
+      el('h3',{},label),el('div',{class:'g'},m.goal),
+      el('span',{class:'st2'},done?`انجام شد؛ ${fa(missionPoints(m))} امتیاز`:started?'ادامه بده':'شروع'));
+    ul.append(el('li',{class:m.id==='boss'?'boss':''},
+      el('span',{class:'node'+(done?' done':''),style:`--c:${m.color}`,'aria-hidden':'true'},done?'✓':(m.id==='boss'?'★':fa(m.num))),card));
+  });
+  app.append(ul);
+  app.append(el('div',{class:'q-row'},el('button',{class:'btn'+(allDone?' primary':''),type:'button',onclick:showResult},allDone?'دیدن نتیجه‌ی نهایی':'ذخیره‌ی نتیجه تا اینجا'),
+    el('button',{class:'btn ghost',type:'button',onclick:showRegister},'دانش‌آموز بعدی')));
+  paintTop();go();
+}
+
+function runMission(def){
+  RUN={m:def,qn:0};OPEN.clear();
+  const R=RNG(hash32(P.key+'|'+def.id+'|v1'));
+  const steps=def.make(R);
+  const saved=P.rec.filter(r=>r.mission===def.num).length;
+  try{history.replaceState(null,'','#'+def.id);}catch(e){}
+  app.replaceChildren();
+  const wrap=el('section',{class:'mission',style:`--c:${def.color}`});
+  wrap.append(el('div',{class:'mh'},el('button',{class:'btn small',type:'button',onclick:showMap},'← نقشه'),
+    el('h2',{},def.id==='boss'?def.title:`ماجرای ${fa(def.num)}: ${def.title}`)),el('p',{class:'goal'},def.goal));
+  const dots=el('div',{class:'dots','aria-hidden':'true'});steps.forEach(()=>dots.append(el('i')));
+  const list=el('div',{class:'steps'});
+  wrap.append(dots,list);app.append(wrap);
+  const cards=[];let cum=0;
+  const kindName={worked:'مثال حل‌شده',try:'با هم',solo:'خودت',why:'چرا؟'};
+  function makeCard(i,s,body){
+    const head=el('button',{class:'step-head',type:'button','aria-expanded':String(!!body)},
+      el('span',{class:'badge'},fa(i+1)),el('span',{class:'st',html:s.t}),el('span',{class:'kind k-'+s.k},kindName[s.k]),el('span',{class:'tick','aria-hidden':'true'}));
+    const card=el('article',{class:'step'},head);
+    if(body)card.append(body);
+    head.addEventListener('click',()=>{card.classList.toggle('collapsed');head.setAttribute('aria-expanded',String(!card.classList.contains('collapsed')));});
+    list.append(card);cards[i]=card;return card;
+  }
+  function advance(i){
+    while(i<steps.length){
+      const s=steps[i],before=cum,after=cum+s.q;
+      if(saved>=after&&(s.q>0||saved>before)){          /* already answered in an earlier visit */
+        cum=after;RUN.qn+=s.q;
+        const c=makeCard(i,s,null);c.classList.add('done','collapsed');dots.children[i].classList.add('on');i++;continue;
+      }
+      cum=after;openStep(i);return;
+    }
+    complete();
+  }
+  function openStep(i){
+    const s=steps[i],body=el('div',{class:'step-body'});
+    const card=makeCard(i,s,body);
+    if(i>=2&&cards[i-2]){cards[i-2].classList.add('collapsed');cards[i-2].querySelector('.step-head').setAttribute('aria-expanded','false');}
+    s.build(body,()=>finish(i));
+    if(i>0)card.scrollIntoView({behavior:smooth(),block:'start'});
+  }
+  function finish(i){
+    if(cards[i].classList.contains('done'))return;
+    cards[i].classList.add('done');dots.children[i].classList.add('on');
+    setTimeout(()=>advance(i+1),700);
+  }
+  function complete(){
+    const qsum=steps.reduce((a,s)=>a+s.q,0);
+    if(RUN.qn!==qsum)console.error('question count mismatch',def.id,RUN.qn,qsum);
+    P.done[def.id]=true;
+    const allDone=MISSION_DEFS.every(m=>P.done[m.id]);
+    if(allDone&&!P.finished){P.finished=nowStr();P.finishedMs=Date.now();}
+    saveP();paintTop();autoSend();
+    const pts=missionPoints(def);
+    const nextM=MISSION_DEFS.find(m=>!P.done[m.id]);
+    const end=el('section',{class:'card',style:`--c:${def.color}`},
+      el('h3',{},'این ماجرا تمام شد!'),
+      el('p',{html:`<b>${fa(pts)} امتیاز</b> در این ماجرا گرفتی.`}),
+      el('p',{html:`<b>امروز یاد گرفتم:</b> ${def.learn}`}),
+      el('div',{class:'q-row'},
+        allDone?el('button',{class:'btn primary',type:'button',onclick:showResult},'دیدن نتیجه‌ی نهایی')
+          :el('button',{class:'btn primary',type:'button',onclick:()=>runMission(nextM)},`ماجرای بعدی: ${nextM.title}`),
+        el('button',{class:'btn',type:'button',onclick:showMap},'بازگشت به نقشه')));
+    list.append(end);end.scrollIntoView({behavior:smooth(),block:'start'});
+  }
+  advance(0);
+  go();
+}
+
+function showResult(){
+  if(!P){showRegister();return;}
+  OPEN.clear();paintTop();
+  app.replaceChildren();
+  const s=stats(),done=!!P.finished;
+  app.append(el('section',{class:'hero'},el('h1',{},done?'مسابقه تمام شد!':'نتیجه تا اینجا'),
+    el('p',{},`${P.first} ${P.last}${P.cls?' – کلاس '+P.cls:''}`)));
+  app.append(el('section',{class:'card result'},
+    el('div',{class:'medal'},medalSvg(s.tier),el('div',{class:'mname'},TIER[s.tier])),
+    el('div',{class:'score-card'},
+      el('div',{class:'stat'},el('b',{},fa(s.pts)),'امتیاز'),
+      el('div',{class:'stat'},el('b',{},`${fa(s.ok)} از ${fa(s.n)}`),'سؤال درست'),
+      el('div',{class:'stat'},el('b',{},fa(s.first)),'درست در بار اول'),
+      el('div',{class:'stat'},el('b',{},mmss(s.active)),'زمان فعال'))));
+  const row=el('div',{class:'q-row'},el('button',{class:'btn primary',type:'button',onclick:()=>{download();note.hidden=false;}},'دانلود فایل نتیجه'));
+  try{
+    const f=new File([csvText()],fileName(),{type:'text/csv'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))
+      row.append(el('button',{class:'btn',type:'button',onclick:()=>{navigator.share({files:[new File([csvText()],fileName(),{type:'text/csv'})],title:'نتیجه‌ی مسابقه'}).catch(()=>{});}},'ارسال فایل برای معلم'));
+  }catch(e){}
+  const note=el('div',{class:'fb ok',hidden:true},'فایل ذخیره شد. آن را در ایتا، بله، تلگرام یا واتساپ برای معلم بفرست.');
+  app.append(el('section',{class:'card'},el('h3',{},'فایل نتیجه برای معلم'),
+    el('p',{},done?'فایل را دانلود کن و برای معلم بفرست. هر وقت خواستی می‌توانی دوباره دانلودش کنی.':'می‌توانی همین حالا فایل را بگیری. اگر ادامه بدهی، بعداً فایل کامل‌تری می‌گیری.'),
+    row,note,el('p',{class:'goal'},'فایل را باز نکن و تغییر نده؛ هر ردیف کد بررسی دارد و ردیف تغییرکرده شمرده نمی‌شود.')));
+  app.append(el('div',{class:'q-row'},el('button',{class:'btn',type:'button',onclick:showMap},'← نقشه'),
+    el('button',{class:'btn ghost',type:'button',onclick:showRegister},'دانش‌آموز بعدی')));
+  go();
+}
+
+/* ---------- top bar ---------- */
+function applyPrefs(){
+  root.classList.toggle('big',!!PREFS.big);root.classList.toggle('calm',!!PREFS.calm);
+  $('#bigBtn').setAttribute('aria-pressed',String(!!PREFS.big));$('#calmBtn').setAttribute('aria-pressed',String(!!PREFS.calm));
+}
+$('#bigBtn').addEventListener('click',()=>{PREFS.big=!PREFS.big;LS.set('adad2:prefs',JSON.stringify(PREFS));applyPrefs();});
+$('#calmBtn').addEventListener('click',()=>{PREFS.calm=!PREFS.calm;LS.set('adad2:prefs',JSON.stringify(PREFS));applyPrefs();});
+$('#home').addEventListener('click',()=>{P?showMap():showRegister();});
+$('#resBtn').addEventListener('click',showResult);
+applyPrefs();
+showRegister();
+
+})();
+</script>
+</body>
+</html>

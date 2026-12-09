@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>صفحه‌ی معلم، نتیجه‌ی مسابقه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eaf1f7;--grid:#cddbe8;--ink:#14213d;--muted:#4d5a73;--sheet:#fff;--line:#d5dfeb;
+  --ok:#12805c;--okbg:#e3f6ee;--warn:#8a4b00;--warnbg:#fff1cf;--info:#1f4fb3;--infobg:#e6eeff;--hl:#ffe66d;
+  --c:#1fa971;
+}
+html{font-size:18px;color-scheme:light;-webkit-text-size-adjust:100%}
+html.big{font-size:21px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;font-family:"Vazirmatn","Vazir",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.95}
+h1,h2,h3{font-family:"Lalezar","Vazirmatn",Tahoma,sans-serif;font-weight:400;line-height:1.5;margin:0}
+p{margin:.4em 0}
+mark{background:linear-gradient(transparent 56%,var(--hl) 56%);color:inherit;padding:0 .12em;font-weight:800}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#fff;padding:6px 12px;border-radius:8px;z-index:50}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.top-in{max-width:880px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.home{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:1.35rem;background:none;border:0;color:#fff;cursor:pointer;padding:2px 0}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip-btn{font:inherit;font-size:.8rem;border:1.5px solid #5d6b8c;background:transparent;color:#fff;border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
+.chip-btn[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.gem{background:var(--hl);color:var(--ink);border-radius:999px;padding:0 14px;font-size:.9rem;font-weight:800;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.bar{height:6px;background:#2d3b5e}.bar i{display:block;height:100%;width:0;background:var(--hl);transition:width .5s}
+
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 90px}
+.wrap:focus{outline:none}
+
+/* map */
+.hero{padding:10px 0 6px}
+.hero h1{font-size:2.3rem}
+.hero p{font-size:1.02rem;color:var(--muted);max-width:34em}
+.path{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.path li{position:relative;padding-inline-start:64px;margin:0 0 16px}
+.path li::before{content:"";position:absolute;inset-inline-start:23px;top:48px;bottom:-18px;border-inline-start:3px dashed #9db0c8}
+.path li:last-child::before{display:none}
+.node{position:absolute;inset-inline-start:0;top:6px;width:48px;height:48px;border-radius:50%;background:var(--c);color:#fff;
+  display:grid;place-items:center;font-family:"Lalezar",sans-serif;font-size:1.6rem;border:2px solid var(--ink)}
+.node.done{background:#fff;color:var(--c)}
+.mcard{width:100%;text-align:start;font:inherit;color:inherit;background:var(--sheet);border:2px solid var(--ink);border-radius:14px;
+  border-top:8px solid var(--c);padding:10px 16px 12px;cursor:pointer;display:block}
+.mcard:hover{background:#fffdf0}
+.mcard h3{font-size:1.35rem}
+.mcard .g{color:var(--muted);font-size:.95rem;line-height:1.7}
+.mcard .st{display:inline-block;margin-top:6px;font-size:.8rem;font-weight:800;color:var(--c)}
+.boss .node{background:var(--ink)}
+.card{background:var(--sheet);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;margin:14px 0}
+.finale h3{font-size:1.5rem}
+.teach{margin-top:26px;font-size:.92rem;color:var(--muted)}
+.teach summary{cursor:pointer;font-weight:800;color:var(--ink)}
+.reset{margin-top:20px;font:inherit;font-size:.8rem;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+/* mission */
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.mh h2{font-size:1.8rem;color:var(--c)}
+.goal{color:var(--muted);margin:0 0 8px}
+.dots{display:flex;gap:6px;margin:6px 0 14px}
+.dots i{flex:1;max-width:46px;height:8px;border-radius:4px;background:#c4d1e1;border:1.5px solid var(--ink)}
+.dots i.on{background:var(--c)}
+.step{background:var(--sheet);border:2px solid var(--ink);border-top:8px solid var(--c);border-radius:14px;margin:14px 0;scroll-margin-top:84px}
+.step-head{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;font:inherit;color:inherit;padding:8px 16px;cursor:pointer;text-align:start}
+.badge{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:"Lalezar",sans-serif;font-size:1.2rem}
+.st{flex:1;font-weight:800}
+.kind{flex:none;font-size:.75rem;font-weight:800;border-radius:999px;padding:0 10px;line-height:1.7}
+.k-worked{background:var(--infobg);color:var(--info)}
+.k-try{background:var(--warnbg);color:var(--warn)}
+.k-solo{background:var(--okbg);color:var(--ok)}
+.k-why{background:#efe6ff;color:#5b3aa5}
+.tick{flex:none;width:26px;text-align:center;font-weight:800;color:var(--ok)}
+.step.done .tick::before{content:"✓"}
+.step-body{padding:2px 18px 18px}
+.step.collapsed .step-body{display:none}
+.strategy{background:var(--infobg);border-radius:10px;padding:8px 14px;margin:8px 0}
+.ex{background:#f4f7fb;border:1.5px dashed #9db0c8;border-radius:10px;padding:8px 14px;margin:8px 0}
+.note{background:#f4f7fb;border-radius:10px;padding:6px 14px;margin:8px 0;font-size:.95rem}
+.expr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800;font-size:1.15em;letter-spacing:.02em}
+.wk{margin:6px 0 10px;padding-inline-start:1.4em}
+.wk li{margin:4px 0}
+
+/* questions */
+.q{margin:12px 0;padding:10px 0 4px;border-top:1.5px solid var(--line)}
+.q:first-child{border-top:0}
+.q-p{font-weight:600}
+.q-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
+.fld{display:flex;flex-direction:column;gap:2px;font-size:.85rem;color:var(--muted)}
+.fld .un{font-size:.8rem}
+.num{width:8rem;font:inherit;font-size:1.3rem;font-weight:800;text-align:center;padding:6px 10px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);direction:ltr}
+.num:focus{border-color:var(--info);outline:none;box-shadow:0 0 0 3px #bcd0ff}
+.num.bad{border-color:#d78a00;background:var(--warnbg)}
+.num.good{border-color:var(--ok);background:var(--okbg)}
+.num:disabled{opacity:1}
+.btn{font:inherit;font-weight:800;min-height:48px;padding:4px 20px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){background:var(--hl)}
+.btn.primary{background:var(--c);color:#fff}
+.btn.primary:hover:not(:disabled){background:var(--c);filter:brightness(.92)}
+.btn.small{min-height:40px;padding:0 14px;font-size:.88rem}
+.btn.ghost{border-color:#9db0c8;color:var(--muted);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin:6px 0;border-radius:10px;padding:0;font-size:.97rem}
+.fb:not(:empty){padding:6px 14px}
+.fb.ok{background:var(--okbg);color:#0b5a40}
+.fb.retry{background:var(--warnbg);color:var(--warn)}
+.fb.info{background:var(--infobg);color:var(--info)}
+.hints{display:grid;gap:6px}
+.hint{background:#f4f7fb;border-inline-start:5px solid var(--info);border-radius:8px;padding:4px 12px;font-size:.95rem}
+.hint.sol{border-color:var(--ok)}
+.q-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tans{font-size:.8rem;color:var(--muted);background:#fff7d6;border-radius:6px;padding:0 8px;display:inline-block}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{font:inherit;text-align:start;min-height:48px;padding:6px 16px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){background:var(--hl)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrongo{background:var(--warnbg);border-color:#d78a00;color:var(--warn);opacity:.9}
+.opt.picked{background:var(--infobg);border-color:var(--info)}
+.opt:disabled{cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;align-items:center;font-size:.9rem;color:var(--muted)}
+.chip{font:inherit;font-size:.88rem;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff}
+
+/* number line */
+.nlwrap{margin:8px 0}
+.nl{width:100%;height:auto;display:block;direction:ltr;background:#fff;border:1.5px solid var(--line);border-radius:10px}
+.frog{transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.frog.nt{transition:none}
+.jl{font-family:"Lalezar","Vazirmatn",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:7px}
+.cap{font-size:.95rem;color:var(--muted);min-height:1.9em;margin:2px 0}
+
+/* blocks */
+.scroll{overflow-x:auto}
+.pv{width:100%;border-collapse:separate;border-spacing:6px;min-width:300px}
+.pv th{font-size:.85rem;font-weight:600;color:var(--muted);vertical-align:bottom}
+.pv th small{display:block;font-size:.72rem;font-weight:400}
+.pv th.rl{text-align:start;color:var(--ink);font-weight:800;font-size:.85rem;line-height:1.5}
+.pv td{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px;text-align:center;vertical-align:middle;min-width:76px;height:84px}
+.pv .num{width:100%;max-width:5.5rem;font-size:1.15rem;padding:4px}
+.bk{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:flex-end}
+.cnt{font-family:"Lalezar",sans-serif;font-size:1.1rem;line-height:1.3;color:var(--ink)}
+svg.b{display:block}
+svg.b.flat{width:42px;height:42px}
+svg.b.rod{width:9px;height:42px}
+svg.b.cube{width:9px;height:9px}
+svg.b.gone{opacity:.42}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.bld{display:grid;gap:10px;margin:8px 0}
+.bld-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bld-row .lab{min-width:8.5em;font-weight:800}
+.ctr{display:inline-flex;align-items:center;gap:6px}
+.ctr button{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font:inherit;font-size:1.4rem;font-weight:800;cursor:pointer;line-height:1}
+.ctr button:hover{background:var(--hl)}
+.ctr output{min-width:2ch;text-align:center;font-family:"Lalezar",sans-serif;font-size:1.4rem}
+.bld-view{min-height:70px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.bld-val{font-family:"Lalezar",sans-serif;font-size:1.8rem}
+
+/* point machine */
+.digits{display:flex;direction:ltr;justify-content:center;align-items:center;gap:6px;margin:12px 0}
+.dg{width:46px;height:60px;border:2.5px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-family:"Lalezar",sans-serif;font-size:2rem;background:#fff}
+.dg.ghost{opacity:.35;border-style:dashed}
+.pt{width:20px;height:20px;border-radius:50%;background:var(--c);border:2px solid var(--ink);flex:none}
+.pt.end{opacity:.45}
+.ctrl{display:flex;direction:ltr;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+
+/* sharing */
+.vz{margin:10px 0;display:flex;justify-content:center}
+.share{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end}
+.fr{border:2px solid var(--c);border-radius:10px;padding:4px 6px;min-width:42px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px;background:#fff}
+.fr.left{border:2px dashed var(--muted)}
+.fr .who{font-size:.75rem;color:var(--muted);line-height:1.4}
+.bx{display:block;width:var(--b,14px);height:var(--b,14px);background:var(--c);border-radius:3px}
+.fr.left .bx{background:#d78a00}
+.pool{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:420px}
+.eq{font-weight:800;direction:ltr;text-align:center;margin:4px 0}
+
+/* door */
+.door{width:100%;max-width:440px;height:auto;display:block;margin:6px auto;background:#fff;border:1.5px solid var(--line);border-radius:10px;direction:ltr}
+.fade{transition:opacity .5s}
+
+@media (max-width:480px){
+  .dg{width:38px;height:52px;font-size:1.6rem}
+  .hero h1{font-size:1.9rem}
+  .num{width:6.5rem}
+  .step-body{padding:2px 12px 14px}
+  .pv td{min-width:64px}
+}
+html.calm *,html.calm *::before{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== contest additions ===== */
+[hidden]{display:none!important}
+.top .who{color:#fff;font-size:.82rem;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
+.mcard:disabled{cursor:default;background:#f4f7fb;opacity:.88}
+.mcard:disabled:hover{background:#f4f7fb}
+.mcard .st2{display:inline-block;margin-top:6px;font-size:.85rem;font-weight:800;color:var(--c)}
+.txt{width:100%;font:inherit;font-size:1.1rem;padding:8px 12px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.txt:focus{border-color:var(--info);outline:none;box-shadow:0 0 0 3px #bcd0ff}
+.reg label{display:block;font-weight:800;margin:10px 0 3px}
+.reg .fb{margin-top:10px}
+.rules ul{margin:6px 0 0;padding-inline-start:1.2em}
+.rules li{margin:5px 0}
+.pts{display:inline-block;background:var(--hl);color:var(--ink);border-radius:999px;padding:0 10px;font-weight:800;font-size:.85rem;margin-inline:4px;line-height:1.7}
+.score-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;text-align:center;font-size:.9rem}
+.stat b{display:block;font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:1.7rem;line-height:1.5}
+.medal{display:flex;flex-direction:column;align-items:center;margin-bottom:6px}
+.mname{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:1.5rem}
+.restored{border-top:0!important}
+.restored .fb{margin:4px 0}
+.card h3{margin-bottom:4px}
+.tans{font-size:.8rem;color:var(--muted);background:#fff7d6;border-radius:6px;padding:0 8px;display:inline-block;margin-top:4px}
+
+.chip:disabled:not(.on){opacity:.45;cursor:default}
+.chip:disabled.on{cursor:default}
+
+/* ===== teacher page ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.drop{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:26px 14px;margin:8px 0;border:3px dashed var(--info);border-radius:14px;background:var(--infobg);cursor:pointer;transition:background .15s,transform .15s}
+.drop b{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:1.3rem}
+.drop span{color:var(--muted);font-size:.9rem}
+.drop:hover,.drop.over{background:#d3e2ff;transform:scale(1.01)}
+#pick:focus-visible+.drop{outline:3px solid var(--info);outline-offset:3px}
+.files{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px;font-size:.88rem}
+.files li{background:var(--okbg);border-radius:8px;padding:2px 10px}
+.files li.err{background:var(--warnbg);color:var(--warn)}
+.empty{text-align:center;color:var(--muted);padding:24px 0}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tnote{background:none;padding:0;color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;cursor:pointer;min-height:40px}
+.chk input{width:20px;height:20px;accent-color:var(--c)}
+.scroll{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+.tbl th{background:var(--ink);color:#fff;font-weight:600;padding:4px 8px;text-align:start;white-space:nowrap;position:sticky;top:0}
+.tbl td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl.small{font-size:.82rem}
+.tbl.small td.txt{min-width:240px}
+.tbl tr.lb{cursor:pointer}
+.tbl tr.lb:hover td{background:#f1f6ff}
+.tbl tr.lb.podium td{background:#fff8dc}
+.tbl tr.warn td{background:var(--warnbg)}
+.tbl td.rk{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:1.3rem;text-align:center;width:3em}
+.tbl td.nm{font-weight:800;white-space:nowrap}
+.tbl td.score{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:1.25rem;color:var(--ok);white-space:nowrap}
+.tbl td.md{white-space:nowrap}
+.tbl tr.detail>td{background:#f4f7fb;padding:8px}
+.tbl tr.detail .tbl{font-size:.8rem}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);margin-inline-end:6px;vertical-align:-2px}
+.dot.gold{background:#f4b400}.dot.silver{background:#c5ccd6}.dot.bronze{background:#c8773a}.dot.star{background:#fff}
+td.pbar{position:relative;min-width:150px;padding:0!important}
+td.pbar i{position:absolute;inset-block:3px;inset-inline-start:0;border-radius:0 6px 6px 0;opacity:.55}
+td.pbar i.g{background:var(--c)}td.pbar i.a{background:#f4b400}td.pbar i.r{background:#e5484d}
+td.pbar span{position:relative;padding:4px 8px;display:block;font-weight:800}
+/* projector mode: large text, only the leaderboard */
+body.proj .nopr{display:none!important}
+body.proj .top{display:none}
+body.proj .wrap{max-width:1200px}
+body.proj .lbcard{border:0;background:transparent}
+body.proj .tbl{font-size:1.45rem}
+body.proj .tbl td.hp,body.proj .tbl th.hp{display:none}
+body.proj .tbl tr.detail{display:none}
+@media print{.nopr,.top{display:none!important}body{background:#fff}.card{break-inside:avoid;border-width:1px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">رفتن به محتوا</a>
+<header class="top"><div class="top-in"><span class="home" style="cursor:default">صفحه‌ی معلم: نتیجه‌ی مسابقه</span></div></header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<script>
+(()=>{'use strict';
+/* ===== shared between index.html (students) and teacher.html ===== */
+const SALT='adad-ashar-1405-k7';
+const COLS=['نام','نام خانوادگی','کلاس','زمان ورود','زمان پایان مسابقه','زمان ثبت پاسخ','شناسه سؤال','ماجرا','شماره سؤال','نوع سؤال','متن سؤال','جواب درست','پاسخ نهایی','همه‌ی پاسخ‌ها','درست؟','درست در بار اول؟','تعداد تلاش','کارت کمک','دیدن حل','ثانیه تا اولین پاسخ','ثانیه فعال تا پایان','امتیاز پایه','امتیاز سرعت','امتیاز سؤال','کد بررسی'];
+/* columns written as text so Excel never turns "1/5" or "0.5" into a date or number */
+const TEXTCOLS=new Set([2,11,12,13]);
+const NCOL=COLS.length;
+
+const clean=s=>String(s==null?'':s).replace(/[\r\n\t]+/g,' ').replace(/\s+/g,' ').trim();
+const pad=(n,w=2)=>String(n).padStart(w,'0');
+function nowStr(d=new Date()){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;}
+function latinDigits(s){return String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));}
+/* names: letters, digits, space, ZWNJ, hyphen only (also blocks spreadsheet formulas such as =1+1) */
+function cleanName(s){
+  s=String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[^\p{L}\p{N}‌ \-]/gu,'');
+  return s.replace(/\s+/g,' ').replace(/^[\s\-]+/,'').trim().slice(0,40);
+}
+
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(36);}
+function chk(cells){return fnv(cells.slice(0,NCOL-1).map(x=>String(x)).join('␟')+SALT);}
+function recToCells(r){
+  const c=[r.first,r.last,r.cls,r.entered,r.finished||'',r.at,r.slot,r.mission,r.idx,r.kind,r.text,r.correct,r.answer,r.all,r.ok,r.first1,r.attempts,r.hints,r.sol,r.tFirst,r.tTotal,r.base,r.bonus,r.points];
+  c.push(chk(c));return c;
+}
+
+function csvField(v,isText){
+  let s=String(v==null?'':v);
+  if(isText)s='="'+s.replace(/"/g,'""')+'"';
+  if(isText||/[",\n\r;]/.test(s))s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function buildCSV(rows){ /* rows: array of cell arrays (data rows only) */
+  const out=['sep=,',COLS.map(c=>csvField(c,false)).join(',')];
+  for(const r of rows)out.push(r.map((v,i)=>csvField(v,TEXTCOLS.has(i))).join(','));
+  return '﻿'+out.join('\r\n')+'\r\n';
+}
+function parseCSV(text){
+  text=String(text).replace(/^﻿/,'');
+  let delim=null;const m=text.match(/^sep=(.)\r?\n/i);
+  if(m){delim=m[1];text=text.slice(m[0].length);}
+  if(!delim){const first=text.split(/\r?\n/,1)[0];const cnt=c=>first.split(c).length-1;delim=[',',';','\t'].sort((a,b)=>cnt(b)-cnt(a))[0];}
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"')q=true;
+    else if(c===delim){row.push(f);f='';}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';rows.push(row);row=[];}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row);}
+  return rows.filter(r=>r.some(x=>x!==''));
+}
+const unwrap=s=>{const m=/^="([\s\S]*)"$/.exec(s);return m?m[1].replace(/""/g,'"'):s;};
+
+/* ===== teacher page: merge result files, leaderboard, analysis, Excel export ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const fa=s=>String(s).replace(/\d/g,d=>FA[+d]);
+function el(tag,attrs,...kids){
+  const n=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(v==null||v===false)continue;
+    if(k==='class')n.className=v;else if(k==='html')n.innerHTML=v;
+    else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else n.setAttribute(k,v===true?'':v);
+  }
+  kids.flat(9).forEach(c=>{if(c!=null&&c!==false)n.append(c.nodeType?c:document.createTextNode(c));});
+  return n;
+}
+const mmss=s=>{s=Math.max(0,Math.round(s));return pad(Math.floor(s/60))+':'+pad(s%60);};
+const toMs=s=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime():NaN;};
+const TIERS={gold:'طلایی',silver:'نقره‌ای',bronze:'برنزی',star:'ستاره‌ی تلاش'};
+
+/* ---------- loading files ---------- */
+const FILES=[];           /* {name, count, error, dup} */
+let RECS=new Map();       /* slot-key -> record */
+let EXCLUDE=true;         /* leave out rows whose check code does not match */
+let DUPS=0;
+
+function parseFile(name,text){
+  const rows=parseCSV(text);
+  if(rows.length<2)return {name,error:'فایل خالی است.'};
+  const hdr=rows[0].map(h=>h.trim());
+  const ix=COLS.map(c=>hdr.indexOf(c));
+  if(ix.some(i=>i<0))return {name,error:'این فایل، فایل نتیجه‌ی این مسابقه نیست (ستون‌ها نمی‌خواند).'};
+  const recs=[];
+  for(const r of rows.slice(1)){
+    const cells=COLS.map((c,i)=>{let v=r[ix[i]];v=v==null?'':String(v);return TEXTCOLS.has(i)?unwrap(v):v;});
+    if(!cells[6]||!cells[0])continue;
+    const num=i=>Number(cells[i]);
+    const o={first:cells[0],last:cells[1],cls:cells[2],entered:cells[3],finished:cells[4],at:cells[5],slot:cells[6],mission:num(7),idx:num(8),
+      kind:cells[9],text:cells[10],correct:cells[11],answer:cells[12],all:cells[13],ok:num(14),first1:num(15),attempts:num(16),hints:num(17),sol:num(18),
+      tFirst:num(19),tTotal:num(20),base:num(21),bonus:num(22),points:num(23),cells,file:name};
+    o.valid=chk(cells)===cells[24]&&[7,8,14,15,16,17,18,19,20,21,22,23].every(i=>Number.isFinite(num(i)));
+    recs.push(o);
+  }
+  return {name,recs};
+}
+function addParsed(p){
+  if(p.error){FILES.push({name:p.name,error:p.error});return;}
+  let added=0,dup=0;
+  for(const o of p.recs){
+    const key=[o.first,o.last,o.cls,o.slot].join('|').toLowerCase();
+    const old=RECS.get(key);
+    if(old){dup++;DUPS++;if(!old.valid&&o.valid)RECS.set(key,o);continue;}
+    RECS.set(key,o);added++;
+  }
+  FILES.push({name:p.name,count:added,dup,bad:p.recs.filter(o=>!o.valid).length});
+}
+async function handleFiles(list){
+  for(const f of list){
+    if(/\.xlsx?$/i.test(f.name)){FILES.push({name:f.name,error:'این فایل اکسل است. فایل نتیجه‌ی بچه‌ها با پسوند csv است؛ همان را که فرستاده‌اند اینجا بیندازید (قبلاً در اکسل ذخیره‌اش نکنید).'});continue;}
+    try{addParsed(parseFile(f.name,await f.text()));}catch(e){FILES.push({name:f.name,error:'خواندن فایل ممکن نشد.'});}
+  }
+  render();
+}
+
+/* ---------- computing ---------- */
+function compute(){
+  const all=[...RECS.values()];
+  const used=EXCLUDE?all.filter(r=>r.valid):all;
+  const by=new Map();
+  for(const r of all){
+    const k=[r.first,r.last,r.cls].join('|').toLowerCase();
+    if(!by.has(k))by.set(k,{first:r.first,last:r.last,cls:r.cls,entered:r.entered,finished:r.finished,rows:[]});
+    const s=by.get(k);s.rows.push(r);
+    if(r.entered&&(!s.entered||r.entered<s.entered))s.entered=r.entered;
+    if(r.finished)s.finished=r.finished;
+  }
+  const students=[...by.values()].map(s=>{
+    const u=EXCLUDE?s.rows.filter(r=>r.valid):s.rows;
+    const sc=u.filter(r=>r.kind!=='حدس');
+    s.points=u.reduce((a,r)=>a+r.points,0);
+    s.n=sc.length;s.okN=sc.filter(r=>r.ok).length;s.first1=sc.filter(r=>r.first1).length;
+    s.active=u.reduce((a,r)=>a+r.tTotal,0);
+    s.baseSum=u.reduce((a,r)=>a+r.base,0);
+    s.pct=s.n?s.baseSum/(10*s.n)*100:0;
+    s.tier=s.pct>=90?'gold':s.pct>=75?'silver':s.pct>=60?'bronze':'star';
+    s.bad=s.rows.filter(r=>!r.valid).length;
+    const a=toMs(s.entered),b=toMs(s.finished);
+    s.wall=(Number.isFinite(a)&&Number.isFinite(b))?(b-a)/1000:null;
+    s.status=s.finished?'تمام شد':'ناتمام';
+    s.rows.sort((x,y)=>x.mission-y.mission||x.idx-y.idx);
+    return s;
+  });
+  students.sort((a,b)=>b.points-a.points||a.active-b.active||(a.entered<b.entered?-1:1));
+  students.forEach((s,i)=>{s.rank=i+1;});
+  const sm=new Map();
+  for(const r of used){
+    if(!sm.has(r.slot))sm.set(r.slot,{slot:r.slot,mission:r.mission,idx:r.idx,kind:r.kind,rows:[],text:r.text});
+    sm.get(r.slot).rows.push(r);
+  }
+  const slots=[...sm.values()].sort((a,b)=>a.mission-b.mission||a.idx-b.idx).map(s=>{
+    const n=s.rows.length,avg=f=>s.rows.reduce((a,r)=>a+f(r),0)/n;
+    return Object.assign(s,{n,first1:avg(r=>r.first1),ok:avg(r=>r.ok),att:avg(r=>r.attempts),hints:avg(r=>r.hints),time:avg(r=>r.tTotal),pts:avg(r=>r.points)});
+  });
+  return {all,students,slots};
+}
+
+/* ---------- Excel (.xlsx) writer: store-only zip, no library needed ---------- */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;};
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cent=[];let off=0;
+  const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+  const DATE=((2026-1980)<<9)|(12<<5)|9;
+  for(const f of files){
+    const name=enc.encode(f.name),crc=crc32(f.data),size=f.data.length;
+    const lh=Uint8Array.from([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(DATE),...u32(crc),...u32(size),...u32(size),...u16(name.length),...u16(0),...name]);
+    parts.push(lh,f.data);
+    cent.push(Uint8Array.from([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(DATE),...u32(crc),...u32(size),...u32(size),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off),...name]));
+    off+=lh.length+size;
+  }
+  const cdSize=cent.reduce((a,c)=>a+c.length,0);
+  const end=Uint8Array.from([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdSize),...u32(off),...u16(0)]);
+  return new Blob([...parts,...cent,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xesc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+function colName(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+const N=(v,s=0)=>({n:v,s});            /* number cell, s = style: 3 = 0.0   4 = percent */
+function sheetXml(header,rows,widths){
+  let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/>';
+  x+='<cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols><sheetData>';
+  x+='<row r="1" ht="34" customHeight="1">'+header.map((h,i)=>`<c r="${colName(i)}1" s="1" t="inlineStr"><is><t>${xesc(h)}</t></is></c>`).join('')+'</row>';
+  rows.forEach((r,ri)=>{
+    x+=`<row r="${ri+2}">`+r.map((v,i)=>{
+      const ref=colName(i)+(ri+2);
+      if(v==null||v==='')return '';
+      if(typeof v==='object')return `<c r="${ref}"${v.s?` s="${v.s}"`:''}><v>${Number.isFinite(v.n)?v.n:0}</v></c>`;
+      if(typeof v==='number')return `<c r="${ref}"><v>${Number.isFinite(v)?v:0}</v></c>`;
+      return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+    }).join('')+'</row>';
+  });
+  x+='</sheetData>'+(rows.length?`<autoFilter ref="A1:${colName(header.length-1)}${rows.length+1}"/>`:'')+'</worksheet>';
+  return x;
+}
+const STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14213D"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function buildXlsx(sheets){
+  const enc=new TextEncoder(),E=s=>enc.encode(s);
+  const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const files=[
+    {name:'[Content_Types].xml',data:E('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>')},
+    {name:'_rels/.rels',data:E('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')},
+    {name:'xl/workbook.xml',data:E(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${NS}" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>`+sheets.map((s,i)=>`<sheet name="${xesc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>')},
+    {name:'xl/_rels/workbook.xml.rels',data:E('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`)},
+    {name:'xl/styles.xml',data:E(STYLES)},
+    ...sheets.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:E(sheetXml(s.header,s.rows,s.widths))}))
+  ];
+  return zipStore(files);
+}
+function saveBlob(blob,name){
+  const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
+}
+function exportXlsx(){
+  const {all,students,slots}=compute();
+  const sh1={name:'رتبه‌بندی',header:['رتبه','نام','نام خانوادگی','کلاس','امتیاز','سؤال درست','تعداد سؤال','درصد درستی','درست در بار اول','زمان فعال (ثانیه)','زمان فعال (دقیقه:ثانیه)','زمان ورود','زمان پایان','مدت از ورود تا پایان (دقیقه)','مدال','وضعیت','ردیف مشکوک'],
+    widths:[7,14,16,10,9,10,10,11,12,12,14,19,19,16,13,10,10],
+    rows:students.map(s=>[s.rank,s.first,s.last,s.cls,s.points,s.okN,s.n,N(s.n?s.okN/s.n:0,4),s.first1,s.active,mmss(s.active),s.entered,s.finished||'',s.wall==null?'':N(s.wall/60,3),TIERS[s.tier],s.status,s.bad])};
+  const hdr2=COLS.slice(0,24).concat(['کد بررسی معتبر؟']);
+  const sh2={name:'جزئیات',header:hdr2,widths:[12,14,8,19,19,19,10,7,8,12,46,12,12,18,7,10,8,8,8,10,10,8,8,8,10],
+    rows:all.slice().sort((a,b)=>(a.last+a.first).localeCompare(b.last+b.first,'fa')||a.mission-b.mission||a.idx-b.idx)
+      .map(r=>r.cells.slice(0,24).map((v,i)=>[7,8,14,15,16,17,18,19,20,21,22,23].includes(i)?Number(v):v).concat([r.valid?'بله':'خیر']))};
+  const sh3={name:'تحلیل سؤال‌ها',header:['شناسه سؤال','ماجرا','نوع سؤال','تعداد پاسخ‌دهنده','درست در بار اول','درست نهایی','میانگین تلاش','میانگین کارت کمک','میانگین زمان (ثانیه)','میانگین امتیاز','نمونه‌ی سؤال'],
+    widths:[10,7,14,12,12,11,11,12,13,12,60],
+    rows:slots.map(s=>[s.slot,s.mission,s.kind,s.n,N(s.first1,4),N(s.ok,4),N(s.att,3),N(s.hints,3),N(s.time,3),N(s.pts,3),s.text])};
+  const sh4={name:'راهنما',header:['موضوع','توضیح'],widths:[26,90],rows:[
+    ['امتیاز هر سؤال','درست در بار اول ۱۰، بار دوم ۶، بعد از آن ۳. هر کارت کمک ۱ امتیاز کم می‌کند و دیدن حل فقط ۱ امتیاز می‌دهد. جایزه‌ی سرعت تا ۳ امتیاز فقط برای درست بار اول و بدون کمک.'],
+    ['سؤال بدون امتیاز','«ادامه بده (بدون امتیاز)» یعنی دانش‌آموز بعد از دیدن حل رد شده است؛ در ستون «درست؟» صفر می‌گیرد.'],
+    ['حدس','ردیف‌های نوع «حدس» امتیازی ندارند؛ فقط نشان می‌دهند حدس اولیه‌ی دانش‌آموز درست بوده یا نه.'],
+    ['زمان فعال','فقط وقتی شمرده می‌شود که صفحه‌ی مسابقه روی صفحه‌ی دستگاه باز بوده است.'],
+    ['مدال','بر پایه‌ی امتیاز پایه (بدون جایزه‌ی سرعت): ۹۰٪ و بالاتر طلایی، ۷۵٪ نقره‌ای، ۶۰٪ برنزی، کمتر از آن ستاره‌ی تلاش.'],
+    ['ردیف مشکوک','اگر کد بررسی یک ردیف با محتوایش نخواند (فایل ویرایش شده)، آن ردیف مشکوک است. در تنظیمات صفحه‌ی معلم می‌توانید انتخاب کنید که حساب شود یا نه.'],
+    ['عددها','هر دانش‌آموز عددهای مخصوص خودش را دارد؛ متن سؤال و جواب درست او در برگه‌ی «جزئیات» آمده است.']]};
+  saveBlob(buildXlsx([sh1,sh2,sh3,sh4]),'natayej-mosabeghe.xlsx');
+}
+function exportCsv(){
+  const rows=[...RECS.values()].sort((a,b)=>a.slot.localeCompare(b.slot)).map(r=>r.cells);
+  saveBlob(new Blob([buildCSV(rows)],{type:'text/csv;charset=utf-8'}),'natayej-jam-shode.csv');
+}
+
+/* ---------- screen ---------- */
+const app=$('#app');
+let OPENROW=null;
+function render(){
+  const {all,students,slots}=compute();
+  app.replaceChildren();
+  /* 1. files */
+  const drop=el('label',{class:'drop',for:'pick',id:'drop'},el('b',{},'فایل‌های نتیجه‌ی بچه‌ها را اینجا بینداز'),el('span',{},'یا اینجا بزن و انتخاب کن (چند فایل را با هم می‌شود انتخاب کرد)'));
+  const pick=el('input',{type:'file',id:'pick',multiple:true,accept:'.csv,.txt,text/csv',class:'sr',onchange:e=>{handleFiles([...e.target.files]);e.target.value='';}});
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+  drop.addEventListener('drop',e=>handleFiles([...e.dataTransfer.files]));
+  const bad=all.filter(r=>!r.valid).length;
+  app.append(el('section',{class:'card nopr'},el('h2',{},'۱. فایل‌ها را وارد کن'),pick,drop,
+    FILES.length?el('ul',{class:'files'},FILES.map(f=>el('li',{class:f.error?'err':''},f.error?`${f.name}: ${f.error}`:`${f.name}: ${fa(f.count)} ردیف خوانده شد${f.dup?`، ${fa(f.dup)} ردیف تکراری نادیده ماند`:''}${f.bad?`، ${fa(f.bad)} ردیف مشکوک`:''}`))):null,
+    el('div',{class:'q-row'},
+      el('button',{class:'btn small',type:'button',onclick:loadSample},'نمونه‌ی آزمایشی'),
+      FILES.length?el('button',{class:'btn small ghost',type:'button',onclick:()=>{FILES.length=0;RECS=new Map();DUPS=0;render();}},'پاک کردن همه'):null)));
+  if(!all.length){app.append(el('p',{class:'empty'},'هنوز فایلی وارد نشده است. برای دیدن شکل صفحه، «نمونه‌ی آزمایشی» را بزن.'));return;}
+  /* 2. summary */
+  const done=students.filter(s=>s.finished).length,avg=students.reduce((a,s)=>a+s.points,0)/students.length;
+  app.append(el('section',{class:'card nopr'},el('h2',{},'۲. خلاصه'),
+    el('div',{class:'score-card'},
+      stat(students.length,'دانش‌آموز'),stat(done,'مسابقه را تمام کرده'),stat(Math.round(avg),'میانگین امتیاز'),stat(all.length,'ردیف پاسخ'),stat(bad,'ردیف مشکوک'))));
+  /* 3. leaderboard */
+  const proj=document.body.classList.contains('proj');
+  const tb=el('tbody');
+  students.forEach(s=>{
+    const tr=el('tr',{class:'lb'+(s.rank<=3?' podium':'')+(s.bad?' warn':''),tabindex:0,onclick:()=>toggle(s,tr),onkeydown:e=>{if(e.key==='Enter')toggle(s,tr);}},
+      el('td',{class:'rk'},fa(s.rank)),el('td',{class:'nm'},`${s.first} ${s.last}`),el('td',{class:'hp'},s.cls||'—'),el('td',{class:'score'},fa(s.points)),
+      el('td',{class:'hp'},`${fa(s.okN)} از ${fa(s.n)}`),el('td',{class:'hp'},fa(s.first1)),el('td',{class:'hp'},fa(mmss(s.active))),
+      el('td',{class:'hp'},s.wall==null?'—':fa(Math.round(s.wall/60))+' دقیقه'),el('td',{class:'md'},el('span',{class:'dot '+s.tier}),TIERS[s.tier]),
+      el('td',{class:'hp'},s.finished?'تمام شد':'ناتمام'),el('td',{class:'hp'},s.bad?`⚠ ${fa(s.bad)}`:''));
+    tb.append(tr);
+  });
+  const th=(t,c)=>el('th',{class:c||''},t);
+  app.append(el('section',{class:'card lbcard'},
+    el('div',{class:'row-between'},el('h2',{},'۳. رتبه‌بندی'),
+      el('div',{class:'q-row nopr'},
+        el('button',{class:'btn small',type:'button',onclick:()=>{document.body.classList.toggle('proj');render();}},proj?'خروج از نمایش پروژکتور':'نمایش روی پروژکتور'),
+        el('label',{class:'chk'},el('input',{type:'checkbox',checked:EXCLUDE,onchange:e=>{EXCLUDE=e.target.checked;render();}}),'ردیف‌های مشکوک حساب نشوند'))),
+    el('div',{class:'scroll'},el('table',{class:'tbl'},el('thead',{},el('tr',{},th('رتبه'),th('نام'),th('کلاس','hp'),th('امتیاز'),th('درست','hp'),th('بار اول','hp'),th('زمان فعال','hp'),th('مدت کل','hp'),th('مدال'),th('وضعیت','hp'),th('هشدار','hp'))),tb)),
+    el('p',{class:'tnote nopr'},'ترتیب: امتیاز بیشتر، و در برابری، زمان فعال کمتر. روی هر ردیف بزن تا سؤال‌های آن دانش‌آموز را ببینی.')));
+  /* 4. analysis */
+  const mx=Math.max(...slots.map(s=>1));
+  app.append(el('section',{class:'card nopr'},el('h2',{},'۴. کدام سؤال‌ها سخت بود؟'),
+    el('p',{class:'tnote'},'درصد بچه‌هایی که سؤال را بار اول درست جواب دادند. رنگ قرمز یعنی احتمالاً باید دوباره درس داده شود.'),
+    el('div',{class:'scroll'},el('table',{class:'tbl small'},el('thead',{},el('tr',{},th('سؤال'),th('نوع'),th('بار اول درست'),th('میانگین تلاش'),th('میانگین زمان'),th('نمونه‌ی سؤال'))),
+      el('tbody',{},slots.map(s=>el('tr',{},el('td',{},s.slot),el('td',{},s.kind),
+        el('td',{class:'pbar'},el('i',{class:s.first1<.5?'r':s.first1<.75?'a':'g',style:`width:${Math.round(s.first1*100)}%`}),el('span',{},fa(Math.round(s.first1*100))+'٪')),
+        el('td',{},fa(s.att.toFixed(1)).replace('.','٫')),el('td',{},fa(Math.round(s.time))+' ثانیه'),el('td',{class:'txt'},s.text))))))));
+  /* 5. downloads */
+  app.append(el('section',{class:'card nopr'},el('h2',{},'۵. فایل اکسل'),
+    el('p',{},'یک فایل اکسل با چند برگه: رتبه‌بندی، جزئیات هر سؤال (جواب درست، پاسخ دانش‌آموز، زمان، امتیاز)، تحلیل سؤال‌ها و راهنما.'),
+    el('div',{class:'q-row'},el('button',{class:'btn primary',type:'button',onclick:exportXlsx},'دانلود فایل اکسل (xlsx)'),
+      el('button',{class:'btn',type:'button',onclick:exportCsv},'دانلود فایل جمع‌شده (csv)'))));
+}
+const stat=(v,l)=>el('div',{class:'stat'},el('b',{},fa(v)),l);
+function toggle(s,tr){
+  if(tr.nextSibling&&tr.nextSibling.classList&&tr.nextSibling.classList.contains('detail')){tr.nextSibling.remove();return;}
+  const sub=el('table',{class:'tbl small'},el('thead',{},el('tr',{},['سؤال','متن سؤال','جواب درست','پاسخ‌ها','درست؟','تلاش','کمک','ثانیه','امتیاز'].map(t=>el('th',{},t)))),
+    el('tbody',{},s.rows.map(r=>el('tr',{class:r.valid?'':'warn'},el('td',{},r.slot),el('td',{class:'txt'},r.text),el('td',{},r.correct),el('td',{},r.all),
+      el('td',{},r.kind==='حدس'?(r.ok?'✓ حدس':'✗ حدس'):r.ok?'✓':'✗'),el('td',{},fa(r.attempts)),el('td',{},fa(r.hints)),el('td',{},fa(r.tTotal)),el('td',{},fa(r.points))))));
+  tr.after(el('tr',{class:'detail'},el('td',{colspan:11},el('div',{class:'scroll'},sub))));
+}
+
+/* ---------- demo data so the teacher can see the page before real files exist ---------- */
+function loadSample(){
+  const names=[['سارا','احمدی'],['علی','رضایی'],['مینا','کریمی'],['حسین','موسوی'],['نگار','صادقی'],['امیر','حسینی'],['مهسا','نوری'],['رضا','قاسمی']];
+  const plan=[[1,6],[2,5],[3,9],[4,21],[5,8],[6,6],[7,5]];
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  names.forEach(([f,l],si)=>{
+    const t0=new Date(Date.now()-3600e3+si*90e3),skill=0.5+si*0.06;let t=t0.getTime();
+    const rows=[];
+    plan.forEach(([m,cnt])=>{
+      if(si===4&&m>5)return;
+      for(let q=1;q<=cnt;q++){
+        const hard=(m===4&&q>12)||(m===5&&q===4)?0.25:0;
+        const a=rnd()<skill-hard?1:rnd()<.6?2:3,sec=Math.round(8+rnd()*50),hints=a>1&&rnd()<.4?1:0;
+        t+=sec*1000;
+        const base=a===1?10:a===2?6:3,bonus=a===1&&!hints?Math.round(rnd()*3):0;
+        rows.push({first:f,last:l,cls:'۶-۱',entered:nowStr(t0),finished:si===4?'':nowStr(new Date(t0.getTime()+3000e3)),at:nowStr(new Date(t)),slot:`M${m}-${pad(q)}`,mission:m,idx:q,
+          kind:m===3&&q===1?'حدس':'عددی',text:`نمونه‌ی سؤال ${m}-${q}`,correct:'0.5',answer:'0.5',all:a===1?'0.5':'0.7 | 0.5',ok:1,first1:a===1?1:0,attempts:a,hints,sol:0,tFirst:sec,tTotal:sec,base:Math.max(1,base-hints),bonus,points:Math.max(1,base-hints)+bonus});
+      }
+    });
+    addParsed(parseFile(`نمونه ${f}.csv`,buildCSV(rows.map(recToCells))));
+  });
+  render();
+}
+
+/* keyboard: Esc leaves projector mode */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('proj')){document.body.classList.remove('proj');render();}});
+render();
+
+})();
+</script>
+</body>
+</html>
