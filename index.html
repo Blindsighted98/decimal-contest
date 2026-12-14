@@ -2,6 +2,10 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>
+/* ===== تنظیمات معلم: آدرس اسکریپت گوگل را بین دو نقل‌قول بگذارید (خالی = فقط دانلود فایل) ===== */
+window.SUBMIT_URL='';
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>مسابقه‌ی ماجراجویی‌های اعشار</title>
@@ -224,6 +228,11 @@ html.calm *,html.calm *::before{animation:none!important;transition:none!importa
 
 .chip:disabled:not(.on){opacity:.45;cursor:default}
 .chip:disabled.on{cursor:default}
+
+.sync{font-size:.75rem;line-height:1.9;padding:0 10px;border-radius:999px;background:#ffffff26;color:#fff;white-space:nowrap}
+.sync.ok{background:#1b8a57}
+.sync.fail,.sync.unc{background:#c2410c}
+.fb.bad{background:var(--warnbg);color:var(--warn)}
 </style>
 </head>
 <body>
@@ -233,6 +242,7 @@ html.calm *,html.calm *::before{animation:none!important;transition:none!importa
     <button class="home" id="home" type="button">ماجراجویی‌های اعشار</button>
     <div class="tools">
       <span class="who" id="who" hidden></span>
+      <span class="sync" id="sync" role="status" hidden></span>
       <span class="gem" id="pts" aria-live="polite" hidden><span aria-hidden="true">◆</span><span id="gems">۰</span><span>امتیاز</span></span>
       <button class="chip-btn" id="resBtn" type="button" hidden>ذخیره‌ی نتیجه</button>
       <button class="chip-btn" id="bigBtn" type="button" aria-pressed="false">نوشته‌ی بزرگ‌تر</button>
@@ -1273,7 +1283,7 @@ MISSION_DEFS.push({id:'boss',num:7,color:'#14213d',title:'مرور درهم‌ب
   learn:'مرور با فاصله حافظه را قوی می‌کند. فردا یا پس‌فردا دوباره مسئله‌های سخت‌تر را امتحان کن.',make:genBoss});
 
 /* ===== app: name entry, map, mission runner, result file ===== */
-const SUBMIT_URL='';   /* optional: address of an online form/sheet that receives results automatically (see README) */
+const SUBMIT_URL=String(window.SUBMIT_URL||'').trim();   /* address of the teacher's Google Apps Script (set at the top of the page; empty = file-only mode) */
 const app=$('#app');
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 let PREFS={big:false,calm:false};
@@ -1283,6 +1293,7 @@ const saveP=()=>{if(P)LS.set('adad2:p:'+P.key,JSON.stringify(P));};
 const totalPoints=()=>P?P.rec.reduce((s,r)=>s+r.points,0):0;
 const missionPoints=m=>P.rec.filter(r=>r.mission===m.num).reduce((s,r)=>s+r.points,0);
 function paintTop(){
+  paintSync();
   $('#gems').textContent=fa(totalPoints());
   const n=P?MISSION_DEFS.filter(m=>P.done[m.id]).length:0;
   $('#bar').setAttribute('aria-valuenow',n);
@@ -1305,12 +1316,48 @@ function download(){
   document.body.append(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
 }
-let sendT=null;
-function autoSend(){
-  if(!SUBMIT_URL||!P)return;
-  clearTimeout(sendT);
-  sendT=setTimeout(()=>{try{fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:csvText()}).catch(()=>{});}catch(e){}},1500);
+/* ---------- automatic sending to the teacher (optional) ---------- */
+const SYNC={state:SUBMIT_URL?'idle':'off',fails:0};
+let sendT=null,sending=false,dirty=false;
+const SYNC_TXT={idle:'',sending:'در حال ارسال…',ok:'✓ برای معلم ارسال شد',unc:'ارسال شد (تأیید نشد)',fail:'ارسال نشد'};
+function paintSync(){
+  const e=$('#sync');if(!e)return;
+  e.hidden=SYNC.state==='off'||SYNC.state==='idle'||!P;
+  e.className='sync '+SYNC.state;e.textContent=SYNC_TXT[SYNC.state]||'';
+  const m=$('#syncmsg');if(m)paintSyncMsg(m);
 }
+function paintSyncMsg(m){
+  const st=SYNC.state;
+  m.className='fb '+(st==='ok'?'ok':(st==='fail'||st==='unc')?'bad':'');
+  m.textContent=st==='ok'?'نتیجه‌ات همین الان برای معلم ارسال شد ✓. فایل پایین فقط نسخه‌ی پشتیبان است.'
+    :st==='unc'?'نتیجه فرستاده شد، ولی جواب تأیید نیامد. برای اطمینان فایل را هم دانلود کن و برای معلم بفرست.'
+    :st==='fail'?'نتیجه برای معلم ارسال نشد (شاید اینترنت وصل نیست). فایل را دانلود کن و برای معلم بفرست؛ ما هم دوباره تلاش می‌کنیم.'
+    :'در حال ارسال نتیجه برای معلم…';
+}
+function autoSend(now){
+  if(SYNC.state==='off'||!P)return;
+  dirty=true;clearTimeout(sendT);
+  sendT=setTimeout(doSend,now===true?0:6000);
+}
+async function doSend(){
+  if(!P||SYNC.state==='off')return;
+  if(sending)return;
+  sending=true;dirty=false;
+  if(SYNC.state!=='ok'&&SYNC.state!=='unc')SYNC.state='sending';paintSync();
+  const body=csvText(),init={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body};
+  let res='fail',r=null;
+  try{r=await fetch(SUBMIT_URL,init);}catch(e){r=null;}
+  if(r){try{const j=await r.json();res=(j&&j.ok)?'ok':'fail';}catch(e){res='fail';}}
+  else{try{await fetch(SUBMIT_URL,Object.assign({mode:'no-cors'},init));res='unc';}catch(e){res='fail';}}  /* reply unreadable: we only know the request left */
+  sending=false;
+  const ok=res!=='fail';
+  if(ok){SYNC.fails=0;SYNC.state=res;}
+  else{SYNC.fails++;SYNC.state=SYNC.fails>=2?'fail':'sending';dirty=true;clearTimeout(sendT);sendT=setTimeout(doSend,Math.min(60000,4000*SYNC.fails)+Math.random()*3000);}
+  paintSync();
+  if(ok&&dirty)autoSend();
+}
+window.addEventListener('online',()=>{if(SYNC.state==='fail'||dirty)autoSend(true);});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SYNC.state==='fail')autoSend(true);});
 
 /* ---------- small helpers ---------- */
 const mmss=s=>{s=Math.max(0,Math.round(s));return fa(pad(Math.floor(s/60))+':'+pad(s%60));};
@@ -1459,7 +1506,7 @@ function runMission(def){
     P.done[def.id]=true;
     const allDone=MISSION_DEFS.every(m=>P.done[m.id]);
     if(allDone&&!P.finished){P.finished=nowStr();P.finishedMs=Date.now();}
-    saveP();paintTop();autoSend();
+    saveP();paintTop();autoSend(true);
     const pts=missionPoints(def);
     const nextM=MISSION_DEFS.find(m=>!P.done[m.id]);
     const end=el('section',{class:'card',style:`--c:${def.color}`},
@@ -1490,6 +1537,7 @@ function showResult(){
       el('div',{class:'stat'},el('b',{},`${fa(s.ok)} از ${fa(s.n)}`),'سؤال درست'),
       el('div',{class:'stat'},el('b',{},fa(s.first)),'درست در بار اول'),
       el('div',{class:'stat'},el('b',{},mmss(s.active)),'زمان فعال'))));
+  if(SYNC.state!=='off'){app.append(el('section',{class:'card'},el('h3',{},'ارسال برای معلم'),el('div',{id:'syncmsg',class:'fb'})));paintSync();autoSend(true);}
   const row=el('div',{class:'q-row'},el('button',{class:'btn primary',type:'button',onclick:()=>{download();note.hidden=false;}},'دانلود فایل نتیجه'));
   try{
     const f=new File([csvText()],fileName(),{type:'text/csv'});
@@ -1498,7 +1546,7 @@ function showResult(){
   }catch(e){}
   const note=el('div',{class:'fb ok',hidden:true},'فایل ذخیره شد. آن را در ایتا، بله، تلگرام یا واتساپ برای معلم بفرست.');
   app.append(el('section',{class:'card'},el('h3',{},'فایل نتیجه برای معلم'),
-    el('p',{},done?'فایل را دانلود کن و برای معلم بفرست. هر وقت خواستی می‌توانی دوباره دانلودش کنی.':'می‌توانی همین حالا فایل را بگیری. اگر ادامه بدهی، بعداً فایل کامل‌تری می‌گیری.'),
+    el('p',{},SYNC.state!=='off'?'اگر بالا نوشته «ارسال شد ✓»، کار تمام است و این فایل فقط نسخه‌ی پشتیبان است. در غیر این صورت فایل را برای معلم بفرست.':done?'فایل را دانلود کن و برای معلم بفرست. هر وقت خواستی می‌توانی دوباره دانلودش کنی.':'می‌توانی همین حالا فایل را بگیری. اگر ادامه بدهی، بعداً فایل کامل‌تری می‌گیری.'),
     row,note,el('p',{class:'goal'},'فایل را باز نکن و تغییر نده؛ هر ردیف کد بررسی دارد و ردیف تغییرکرده شمرده نمی‌شود.')));
   app.append(el('div',{class:'q-row'},el('button',{class:'btn',type:'button',onclick:showMap},'← نقشه'),
     el('button',{class:'btn ghost',type:'button',onclick:showRegister},'دانش‌آموز بعدی')));

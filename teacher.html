@@ -226,6 +226,11 @@ html.calm *,html.calm *::before{animation:none!important;transition:none!importa
 .chip:disabled:not(.on){opacity:.45;cursor:default}
 .chip:disabled.on{cursor:default}
 
+.sync{font-size:.75rem;line-height:1.9;padding:0 10px;border-radius:999px;background:#ffffff26;color:#fff;white-space:nowrap}
+.sync.ok{background:#1b8a57}
+.sync.fail,.sync.unc{background:#c2410c}
+.fb.bad{background:var(--warnbg);color:var(--warn)}
+
 /* ===== teacher page ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .drop{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:26px 14px;margin:8px 0;border:3px dashed var(--info);border-radius:14px;background:var(--infobg);cursor:pointer;transition:background .15s,transform .15s}
@@ -272,6 +277,11 @@ body.proj .tbl{font-size:1.45rem}
 body.proj .tbl td.hp,body.proj .tbl th.hp{display:none}
 body.proj .tbl tr.detail{display:none}
 @media print{.nopr,.top{display:none!important}body{background:#fff}.card{break-inside:avoid;border-width:1px}}
+
+.sheetform{display:grid;gap:8px;margin:8px 0}
+.sheetform input{font:inherit;min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.sheetform input:focus{outline:3px solid var(--info);outline-offset:1px}
+@media(min-width:760px){.sheetform{grid-template-columns:2fr 1fr auto}}
 </style>
 </head>
 <body>
@@ -358,6 +368,48 @@ const FILES=[];           /* {name, count, error, dup} */
 let RECS=new Map();       /* slot-key -> record */
 let EXCLUDE=true;         /* leave out rows whose check code does not match */
 let DUPS=0;
+
+/* ---------- pulling everything from the teacher's Google Sheet ---------- */
+const SHEETSRC='جدول گوگل';
+const LSG=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
+const LSS=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const SHEET={url:LSG('adad2:t:url'),pw:'',auto:false,msg:'',ok:null,busy:false,timer:null,last:'',stamp:''};
+try{SHEET.pw=sessionStorage.getItem('adad2:t:pw')||'';}catch(e){}
+async function pullSheet(silent){
+  if(SHEET.busy)return;
+  SHEET.url=SHEET.url.trim();
+  if(!/^https?:\/\/\S+$/.test(SHEET.url)){SHEET.msg='آدرس اسکریپت را کامل بنویس (با https شروع می‌شود).';SHEET.ok=false;render();return;}
+  if(!SHEET.pw){SHEET.msg='رمزی را که در اسکریپت گذاشته‌ای بنویس.';SHEET.ok=false;render();return;}
+  SHEET.busy=true;if(!silent){SHEET.msg='در حال گرفتن…';SHEET.ok=null;render();}
+  let changed=false;
+  try{
+    const u=SHEET.url+(SHEET.url.includes('?')?'&':'?')+'key='+encodeURIComponent(SHEET.pw);
+    const r=await fetch(u,{redirect:'follow'});
+    const text=await r.text();
+    if(/^\s*forbidden: first/i.test(text))throw new Error('هنوز رمز را در اسکریپت عوض نکرده‌ای (CHANGE-ME-1234).');
+    if(/^\s*forbidden/i.test(text))throw new Error('رمز درست نیست.');
+    if(/^\s*</.test(text))throw new Error('اسکریپت جواب درست نداد. دسترسی Deploy باید Anyone باشد.');
+    if(text!==SHEET.last){
+      changed=true;SHEET.last=text;
+      for(const [k,o] of [...RECS])if(o.file===SHEETSRC)RECS.delete(k);
+      const i=FILES.findIndex(f=>f.name===SHEETSRC);if(i>=0)FILES.splice(i,1);
+      const p=parseFile(SHEETSRC,text);
+      if(p.error)SHEET.msg='اتصال درست است، ولی هنوز نتیجه‌ای در جدول نیست.';
+      else{addParsed(p);SHEET.msg='';}
+    }
+    SHEET.ok=true;SHEET.stamp=new Date().toLocaleTimeString('fa-IR');
+    if(!SHEET.msg)SHEET.msg='آخرین بار گرفته شد: '+SHEET.stamp;
+    LSS('adad2:t:url',SHEET.url);try{sessionStorage.setItem('adad2:t:pw',SHEET.pw);}catch(e){}
+  }catch(e){
+    SHEET.ok=false;
+    SHEET.msg=e instanceof TypeError?'به آدرس نرسید. آدرس را بررسی کن و مطمئن شو اینترنت (و VPN اگر لازم است) وصل است.':e.message;
+  }
+  SHEET.busy=false;if(!silent||SHEET.ok===false||changed)render();
+}
+function setAuto(on){
+  SHEET.auto=on;clearInterval(SHEET.timer);
+  if(on){pullSheet(true);SHEET.timer=setInterval(()=>pullSheet(true),45000);}
+}
 
 function parseFile(name,text){
   const rows=parseCSV(text);
@@ -534,7 +586,17 @@ function render(){
   ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
   drop.addEventListener('drop',e=>handleFiles([...e.dataTransfer.files]));
   const bad=all.filter(r=>!r.valid).length;
-  app.append(el('section',{class:'card nopr'},el('h2',{},'۱. فایل‌ها را وارد کن'),pick,drop,
+  const keep=(prop)=>e=>{SHEET[prop]=e.target.value;};
+  app.append(el('section',{class:'card nopr'},el('h2',{},'۱. نتیجه‌ها را وارد کن'),
+    el('h3',{},'راه اول: گرفتن مستقیم از جدول گوگل'),
+    el('p',{class:'tnote'},'اگر نتیجه‌ی بچه‌ها خودکار به جدول گوگل می‌رسد، آدرس اسکریپت و رمز را بنویس.'),
+    el('div',{class:'sheetform'},
+      el('input',{type:'url',dir:'ltr',placeholder:'https://script.google.com/macros/s/…/exec','aria-label':'آدرس اسکریپت',value:SHEET.url,oninput:keep('url')}),
+      el('input',{type:'password',dir:'ltr',placeholder:'رمز معلم','aria-label':'رمز',value:SHEET.pw,oninput:keep('pw'),onkeydown:e=>{if(e.key==='Enter')pullSheet();}}),
+      el('button',{class:'btn primary',type:'button',disabled:SHEET.busy,onclick:()=>pullSheet()},'گرفتن آخرین نتیجه‌ها')),
+    el('label',{class:'chk'},el('input',{type:'checkbox',checked:SHEET.auto,onchange:e=>setAuto(e.target.checked)}),'هر ۴۵ ثانیه خودکار تازه شود (مناسب پروژکتور)'),
+    SHEET.msg?el('div',{class:'fb '+(SHEET.ok===false?'bad':SHEET.ok?'ok':'')},SHEET.msg):null),
+    el('section',{class:'card nopr'},el('h3',{},'راه دوم: فایل‌های csv بچه‌ها'),pick,drop,
     FILES.length?el('ul',{class:'files'},FILES.map(f=>el('li',{class:f.error?'err':''},f.error?`${f.name}: ${f.error}`:`${f.name}: ${fa(f.count)} ردیف خوانده شد${f.dup?`، ${fa(f.dup)} ردیف تکراری نادیده ماند`:''}${f.bad?`، ${fa(f.bad)} ردیف مشکوک`:''}`))):null,
     el('div',{class:'q-row'},
       el('button',{class:'btn small',type:'button',onclick:loadSample},'نمونه‌ی آزمایشی'),
